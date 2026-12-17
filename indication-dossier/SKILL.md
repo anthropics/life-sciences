@@ -48,7 +48,7 @@ Say which kind this is. It matters for epidemiology, regulatory path and trial d
 | Documents | Web fetch reads a remote page or PDF as text; see the research standards for PDFs whose figures carry the data |
 | Parallel research | If a subagent tool is available, use it for Phases 2-4: one subagent per source family in a phase, each given its part of the phase's reference file, the research standards and `meta.json`. Tell each one to return findings rather than write waypoint files, and to return with them every URL it tried and how far it got (read in full, abstract only, excerpt only, failed) and every caveat about a source. Name the tools each one should use: a subagent may not inherit the session's connectors or web tools, and one that lacks them must say so and return, not answer from memory. Running the same searches yourself, in turn, is the fallback for when no subagent tool exists; it covers less ground |
 
-If a clinical trials or PubMed connector isn't available, say so and fall back to the public sites, recording what the fallback loses. For a trial record, fetch `https://clinicaltrials.gov/api/v2/studies/<NCT ID>`, which returns the record as JSON; the `https://clinicaltrials.gov/study/<NCT ID>` page returns no trial data to a plain fetch, though it is still the link to cite. To search or count, fetch `https://clinicaltrials.gov/api/v2/studies?query.cond=<indication>&countTotal=true&pageSize=100&fields=NCTId,BriefTitle,Phase,OverallStatus,StartDate`, adding `&aggFilters=phase:3` to keep one phase, and state the query and date with any count. For literature, use web search and pubmed.ncbi.nlm.nih.gov.
+If a clinical trials or PubMed connector isn't available, say so and fall back to the public sites, recording what the fallback loses. For a trial record, fetch `https://clinicaltrials.gov/api/v2/studies/<NCT ID>`, which returns the record as JSON; the `https://clinicaltrials.gov/study/<NCT ID>` page returns no trial data to a plain fetch, though it is still the link to cite. To search or count, use the addresses under Registry_Search in the research standards. For literature, use web search and pubmed.ncbi.nlm.nih.gov.
 
 Tool names differ between products. The skill needs a way to search the web and a way to open a page it finds; connectors alone are not enough, because approvals, guidance and guidelines are read on the web. If either is missing, stop before Phase 1 and say which. The dossier rests on sources read in this run; never write it from memory.
 
@@ -92,7 +92,9 @@ stop is after Phase 1. When `meta.json` is written, show the resolved
 identity (name and aliases, codes, parent, regions, what is in and out of scope; this
 may run past 200 words) and ask the user to **proceed**, **revise the
 identity** or **stop**. Ask even when the name is unambiguous: this is also
-where the user narrows the population. Skip the question only if the request
+where the user narrows the population. If they revise it, resolve the
+aliases and codes again for the new population, repeat the registry scan and update
+`meta.json` before going on. Skip the question only if the request
 said to run without stopping, or already named both the parent indication and
 what is in and out of scope, or if the session cannot receive a reply (a
 scheduled or headless run). In those cases state the interpretation you are

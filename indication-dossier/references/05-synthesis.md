@@ -201,11 +201,13 @@ CRITICAL: Write `waypoints/indication_dossier_report.md` FIRST, then this step.
 
 The dossier is finished only when every quantitative claim, date and trial
 result in the report is cited as `references/06-writing-style.md` requires
-and matches the `quote` recorded in the waypoints for the source it links to,
+and matches the `quote` recorded in the waypoints for the source it links to
+(a registry count must instead equal a value in `raw_counts`, or follow from them by the
+subtraction in Registry_Search),
 and every therapy, trial, approval, guidance document and guideline named in a
 waypoint either appears in the report or falls under an entry in "Not followed up" in
 section 6. Check all three before marking it complete. Correct or remove any
-figure that its source's `quote` does not state.
+figure that its source's `quote` does not state, or any count that `raw_counts` does not support.
 
 Write `waypoints/progress.json`:
 ```json

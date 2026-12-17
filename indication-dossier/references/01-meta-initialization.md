@@ -36,11 +36,15 @@ mkdir -p "<workdir>/waypoints"
   the Summary
 
 **Step 4: Quick trial landscape scan**
-- Search the trial registry for this indication, under its current name and each alias
-- Record total count, phase distribution, and status distribution if the registry tool can
-  count. If it cannot, record the trials you sampled, say that they are a sample, and never
-  present a sample as a total. If the search cannot isolate this population (a subtype, a line
-  of therapy, a cause), say that the count is for the broader term
+- Search the trial registry for this indication, with its current name and aliases joined in one
+  query as Registry_Search in the research standards sets out
+- Record the total, the phase distribution and the status distribution from that query, with the
+  query and date. If nothing available can count, record the trials you sampled, say that they
+  are a sample, and never present a sample as a total. If the search cannot isolate this
+  population (a subtype, a line of therapy, a cause), say that the count is for the broader term
+- If the user revises the identity afterwards (name, aliases or scope), repeat Steps 2 and 3 for
+  the new population, drop aliases that name the broader one, run this scan again and update
+  `meta.json` before Phase 2
 - This gives a rough sense of how mature the indication is clinically
 
 **Step 5: Write outputs**

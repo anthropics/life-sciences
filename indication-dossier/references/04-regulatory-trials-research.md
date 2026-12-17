@@ -27,15 +27,17 @@ This covers Sections 4 (Regulatory Path) and 5 (Key Trials).
 - Relevant advisory committee discussions or Complete Response Letters
 
 **Step 3: Trial design parameters**
-- Search the registry for this indication's pivotal trials to identify patterns: the connector's search or the
-  public registry. Pivotal means the trials that supported, or are meant to support, an approval or a
-  change in practice: usually Phase 3, but Phase 2 or Phase 1/2 where patients are few, and trials
-  of devices, procedures and behavioural treatments are registered with no phase at all
+- Search the registry for this indication's pivotal trials to identify patterns, as
+  Registry_Search in the research standards sets out. Pivotal means the trials that supported, or
+  are meant to support, an approval or a change in practice: usually Phase 3, but Phase 2 or
+  Phase 1/2 where patients are few, and trials of devices, procedures and behavioural treatments
+  are registered with no phase at all
 - List those found, with status. Open the registry record of each and take the primary endpoint
   from it. If there are more than about 15, record the total and the query, then open about 15:
   first those behind an approval, named in guidelines or among the landmark trials, then the
   largest and most recent of the rest, spread across treatment classes. Count the others, by
-  class, in section 6 under "Not followed up"
+  class, in section 6 under "Not followed up"; if you read only part of the list, give the total
+  left unopened and say which part the classes come from
 - For each one opened that is completed, or active with enrolment closed, run one web search for its
   results (trial name or NCT ID plus "results"). A registry record can lag a conference or
   press-release readout by months
@@ -74,7 +76,9 @@ This covers Sections 4 (Regulatory Path) and 5 (Key Trials).
 - Search the literature for review articles on failed approaches
 
 **Step 6: Write `waypoints/regulatory_trials.json`**
-Follow the schema from `references/waypoint-schemas.md`. Include `trial_landscape` counts.
+Follow the schema from `references/waypoint-schemas.md`. Include `trial_landscape` counts,
+taken as Registry_Search sets out. Reuse those in `meta.json` only if they were counted in this
+run for the same name, aliases and scope.
 
 ## Guidance
 

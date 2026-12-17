@@ -111,6 +111,7 @@ When sources disagree, cite both and state which one you use and why:
 ## Before finalizing
 
 Confirm every quantitative claim, trial registry ID, date, and efficacy
-figure carries an inline link to a specific (not homepage) URL, and that
+figure carries an inline link to a specific (not homepage) URL (a connector's trial
+count, which has no address, is cited as Registry_Search sets out), and that
 conflicting sources are acknowledged. Do not write "studies show" without
 naming the studies; do not backfill citations after writing.

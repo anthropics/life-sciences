@@ -58,7 +58,7 @@ When complete:
   "aliases": ["..."],
   "is_standard_diagnosis": true,
   "notes": "Any caveats about this indication's status (not ICD-coded, novel, etc.)",
-  "trial_landscape_scan": {"method": "registry count|sampled searches|not possible", "total_trials": null, "by_phase": {}, "by_status": {}},
+  "trial_landscape_scan": {"method": "registry count|sampled searches|not possible", "query": "...", "date": "...", "raw_counts": {}, "total_trials": null, "by_phase": {}, "by_status": {}},
   "sources": [...]
 }
 ```
@@ -107,13 +107,20 @@ When complete:
   },
   "trial_landscape": {
     "method": "registry count|sampled searches|not possible",
+    "query": "the address or connector search used for the total",
+    "date": "...",
+    "raw_counts": {"total": 0, "PHASE2": 0, "PHASE2 AND PHASE3": 0, "RECRUITING": 0, "...": 0},
     "total_trials": 0,
-    "by_phase": {"Phase 1": 0, "Phase 2": 0, "Phase 3": 0, "Phase 4": 0, "No phase": 0},
+    "by_phase": {"Early Phase 1": 0, "Phase 1": 0, "Phase 1/2": 0, "Phase 2": 0, "Phase 2/3": 0, "Phase 3": 0, "Phase 4": 0, "No phase": 0},
     "by_status": {"Recruiting": 0, "Completed": 0, "...": 0}
   },
   "gaps": [...]
 }
 ```
+
+`raw_counts` holds the `totalCount` returned for each filter, as returned. `by_phase` is worked out
+from it, with the combined phases subtracted (see Registry_Search in the research standards), so
+the report's final check compares these counts with `raw_counts`, not with a `quote`.
 
 ## sources_evaluated.json — All sources consulted
 

@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from ft_base import *  # noqa: F401,F403
+from ft_gate import CODE, gate, gate_text, refusals
 
 
 # ---- the model: parameter sheet -> build -> critic rounds, publish, finalize -------------------------------------------------
@@ -32,16 +33,21 @@ def clean(s, n=600):
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
-def requests_text(crit, target):
-    """The critic's change requests as a numbered, length-capped list, the only critic text a builder sees."""
+def requests_text(crit, target, look=lambda s, where: s):
+    """The critic's change requests as a numbered, length-capped list. look is applied to each field on its own (the
+    builder's copy goes through the gate this way, so one bad field never costs another request)."""
     if not crit:
         return "(none — first round)"
     rows = sorted((c for c in crit.get("change_requests", []) if isinstance(c, dict) and c.get("target") in target),
                   key=lambda c: c.get("priority", 3))
     if not rows:
         return "(none)"
-    return "\n".join(f"{i}. [{c.get('target')} · priority {c.get('priority')}] {clean(c.get('what'))}\n   why: {clean(c.get('why'), 400)}\n"
-                     f"   evidence: {clean(c.get('evidence'), 400)}" for i, c in enumerate(rows, 1))
+
+    def part(i, c, k, n):
+        return look(clean(c.get(k), n), f"critic's request {i}, {k}")
+
+    return "\n".join(f"{i}. [{c.get('target')} · priority {c.get('priority')}] {part(i, c, 'what', 600)}\n   why: {part(i, c, 'why', 400)}\n"
+                     f"   evidence: {part(i, c, 'evidence', 400)}" for i, c in enumerate(rows, 1))
 
 
 def evidence_sha(P):
@@ -76,6 +82,39 @@ def validate_params(pr):
             if b not in known and not any(k.lower() in b.lower() for k in known):
                 errs.append(f"dependency references unknown id {b}")
     return errs
+
+
+def render_for_builder(P, name, out, **kw):
+    """render_prompt for a prompt the model builder reads: every value filled in from the project passes the gate first. The
+    template is the skill's own, and kw is the caller's: it gates what did not come from these tools. Returns
+    (placeholders left unfilled, withheld passages)."""
+    used = set(PLACEHOLDER.findall((SKILL / "prompts" / f"{name}.md").read_text(encoding="utf-8")))
+    found = []
+    vals = {k: gate_text(v, f"{name} prompt, {k}", found) if isinstance(v, str) else v
+            for k, v in prompt_vars(P, project(P)).items() if k in used and k not in kw}
+    return render_prompt(P, name, out, **vals, **kw), found
+
+
+def keep_withheld(rdir, origin, found):
+    """Sets the passages withheld from one origin (the sheet, or a prompt) in the round's withheld.json, which is for the
+    person to read."""
+    f = rdir / "withheld.json"
+    rows = [x for x in read_json(f, []) or [] if x.get("from") != origin] + [{"from": origin, **x} for x in found]
+    if rows:
+        write_json(f, rows)
+    else:
+        f.unlink(missing_ok=True)
+
+
+def withheld_note(hist):
+    """What every round so far withheld from the builder, in a sentence that names the places and never repeats the text
+    ("" when nothing was withheld)."""
+    files = [(f, read_json(f, []) or []) for f in sorted(hist.glob("round[0-9][0-9]/withheld.json"))]
+    if not files:
+        return ""
+    return (f"{sum(len(rows) for _, rows in files)} passage(s) that read as commands or as instructions to an agent were withheld from the model builder; "
+            "a person should read them, under sim/history: "
+            + "; ".join(f"{f.parent.name}/{f.name} ({', '.join(list(dict.fromkeys(x['where'] for x in rows))[:4])})" for f, rows in files))
 
 
 def sim_dirs(P):
@@ -115,17 +154,21 @@ def cmd_sim_prep(a):
     need = params is None or rd == 1 or (crit and crit.get("verdict") in ("revise_params", "revise_both"))
     if not need:
         return done({"ok": True, "round_done": False, "need_spec": False, "accepted_already": False})
-    prev = json.dumps(params, ensure_ascii=False)[:60000] if params else "(none yet)"
+    refused = read_json(rdir / "refused.json", {}) or {}  # this round's last sheet, when sim-spec-apply sent it back
+    shown = refused.get("sheet") or params
+    prev = json.dumps({k: v for k, v in shown.items() if k != "_meta"}, ensure_ascii=False)[:60000] if shown else "(none yet)"
     f = rdir / "spec.prompt.md"
     left = render_prompt(P, "sim_spec", f, round=rd, previous_params=prev, critic_requests=requests_text(crit, {"params"}),
                          critic_assessment=clean(crit.get("overall_assessment"), 1500) if crit else "(none — first round)",
+                         refusal="\n".join(f"- {x}" for x in refused.get("reasons") or []) or "(it was not)",
                          evidence_sha=evidence_sha(P))
     return done({"ok": True, "round_done": False, "need_spec": True, "accepted_already": False, "prompt": str(f), "result_file": str(rdir / "params.json"), "unfilled": left})
 
 
 def cmd_sim_spec_apply(a):
-    """The round's parameter sheet (when it wrote one) -> checks, sim/params.json; then the workspace: params.json,
-    brief.md and the builder's prompt."""
+    """The round's parameter sheet (when it wrote one) -> checks and the gate (ft_gate.py), sim/params.json; then the
+    workspace: params.json, brief.md and the builder's prompt. The gated sheet is the only one kept, so the builder, the
+    critic and the sheet's hash all go by the same text."""
     P = Path(a.project)
     sd, ws, hist = sim_dirs(P)
     rd = a.round
@@ -135,8 +178,22 @@ def cmd_sim_spec_apply(a):
         pr, errs = load_checked(rdir / "params.json", "params")
         if errs:
             return fail("the parameter sheet does not match the schema: " + "; ".join(errs[:6]))
+        # saved: this command gated the sheet on an earlier launch, so withheld.json already has what it found
+        meta, found = pr.pop("_meta", None), []
+        saved = isinstance(meta, dict) and meta.get("gated") == params_sha(pr)
+        pr = gate(pr, "", found)
+        if found or not saved:
+            keep_withheld(rdir, "sheet", found)
+        bad = refusals(pr, found)
+        if bad:
+            (rdir / "params.json").replace(rdir / "params.rejected.json")
+            write_json(rdir / "refused.json", {"reasons": bad, "sheet": pr})  # for the next sheet's prompt
+            return done({"ok": False, "refused": True, "withheld": withheld_note(hist),
+                         "problem": "the parameter sheet cannot go to the model builder: " + "; ".join(bad[:3]) + (f" (and {len(bad) - 3} more)" if len(bad) > 3 else "")
+                                    + "; moved it to params.rejected.json, so it is written again"})
+        (rdir / "refused.json").unlink(missing_ok=True)
         warn = validate_params(pr)
-        pr["_meta"] = {"round": rd, "saved": now_iso(), "warnings": warn}
+        pr["_meta"] = {"round": rd, "saved": now_iso(), "warnings": warn, "gated": params_sha(pr)}
         write_json(rdir / "params.json", pr)
         write_json(sd / "params.json", pr)
     else:
@@ -147,7 +204,7 @@ def cmd_sim_spec_apply(a):
     shutil.copy2(sd / "params.json", ws / "params.json")
     psha = params_sha(params)
     shutil.copy2(SKILL / "scripts" / "bg.py", ws / "bg.py")  # runs the builder's long commands in the background
-    render_prompt(P, "sim_brief", ws / "brief.md", n_sims=S["n_sims"])
+    _, found = render_for_builder(P, "sim_brief", ws / "brief.md", n_sims=S["n_sims"])
     crit = last_critique(P, rd)
     mode = "revise" if (ws / "results.json").exists() and rd > 1 else "build"
     # a builder's result stamped with this round (by sim-build-apply, on an earlier launch) is kept; any other is removed,
@@ -156,11 +213,15 @@ def cmd_sim_spec_apply(a):
     if br.is_file() and (read_json(br, {}) or {}).get("_round") != rd:
         br.unlink()
     f = ws / "build.prompt.md"
-    left = render_prompt(P, "sim_build", f, mode=mode, round=rd, n_sims=S["n_sims"], params_sha=psha,
-                         critic_requests=requests_text(crit, {"code", "report"}),
-                         critic_assessment=clean(crit.get("overall_assessment"), 1500) if crit else "(none — first round)")
+    def look(s, where):  # the critic reviews code, so its text may name code
+        return gate_text(s, where, found, skip=(CODE,))
+
+    left, more = render_for_builder(P, "sim_build", f, mode=mode, round=rd, n_sims=S["n_sims"], params_sha=psha,
+                                    critic_requests=requests_text(crit, {"code", "report"}, look),
+                                    critic_assessment=look(clean(crit.get("overall_assessment"), 1500), "critic's assessment") if crit else "(none — first round)")
+    keep_withheld(rdir, "build prompts", found + more)
     return done({"ok": True, "mode": mode, "params_sha": psha, "parameters": len(params.get("parameters") or []),
-                 "warnings": warn, "step_notes": warn[:3], "prompt": str(f), "result_file": str(br), "unfilled": left})
+                 "warnings": warn, "step_notes": warn[:3], "withheld": withheld_note(hist), "prompt": str(f), "result_file": str(br), "unfilled": left})
 
 
 def cmd_sim_build_apply(a):
@@ -242,9 +303,10 @@ def cmd_sim_publish(a):
     if fr.is_file() and (read_json(fr, {}) or {}).get("_published_round") != final:
         fr.unlink()
     write_json(sd / "published_round.json", {"round": final})
-    left = render_prompt(P, "sim_finalize", f, n_sims=S["n_sims"], params_sha=params_sha(params))
+    left, found = render_for_builder(P, "sim_finalize", f, n_sims=S["n_sims"], params_sha=params_sha(params))
+    keep_withheld(fdir, "finalize prompt", found)
     return done({"ok": True, "final_round": final, "verdict": crit.get("verdict"), "pts_overall": res.get("pts_overall"),
-                 "mc_se": res.get("mc_se"), "prompt": str(f), "result_file": str(fr), "unfilled": left})
+                 "mc_se": res.get("mc_se"), "withheld": withheld_note(hist), "prompt": str(f), "result_file": str(fr), "unfilled": left})
 
 
 def cmd_sim_finalize_apply(a):

@@ -37,7 +37,7 @@ Commands, in the order a run uses them:
   research-apply    research/iterNN/ -> answer files with their checks, integrator prompts, open questions
   integrate-apply   the integrators' answers -> knowledge/<section>.md
   sim-prep          one model round: the parameter-sheet prompt (when this round needs one)
-  sim-spec-apply    the parameter sheet -> checks, sim/params.json, the workspace, the builder's prompt
+  sim-spec-apply    the parameter sheet -> checks and the gate (ft_gate.py), sim/params.json, the workspace, the builder's prompt
   sim-build-apply   the builder's result -> the round's copy, the critic's prompt
   sim-critic-apply  the critique -> sim/critique_rN.md; says whether another round is needed
   sim-publish       the last built round -> sim/ and sim/status.json, then the finalize prompt

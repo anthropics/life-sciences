@@ -17,6 +17,8 @@ This covers Sections 4 (Regulatory Path) and 5 (Key Trials).
 - Do the same for the regulator of each other region in `meta.json`
 - Identify primary endpoints used in successful registrational trials
 - Distinguish: clinical endpoints vs. surrogate endpoints vs. PROs
+- For each endpoint or instrument, note what the regulator said against it as well as for it, and
+  name the instrument
 - Note any endpoints that are "reasonably likely to predict clinical benefit"
   (accelerated approval pathway)
 - For indications without disease-specific guidance: note this, and check whether approval precedents exist before calling the path novel
@@ -41,7 +43,8 @@ This covers Sections 4 (Regulatory Path) and 5 (Key Trials).
   class, in section 6 under "Not followed up"; if you read only part of the list, give the total
   left unopened and say which part the classes come from
 - For each one opened that is completed, or active with enrolment closed, run one web search for its
-  results (trial name or NCT ID plus "results"). A registry record can lag a conference or
+  results (trial name or NCT ID plus "results"; if that finds none, the drug's code name or an
+  earlier sponsor). Record in `gaps` the searches behind any result reported as not found. A registry record can lag a conference or
   press-release readout by months
 - Typical trial sizes (enrollment targets)
 - Typical trial durations (primary endpoint assessment timepoints)
@@ -73,7 +76,8 @@ This covers Sections 4 (Regulatory Path) and 5 (Key Trials).
 - Identify significant clinical trial failures in this indication
 - What mechanism/approach was tested? Why did it fail, and who says so (the investigators, a
   regulator, a review)? Keep apart the possible reasons: the target, the drug or dose, the
-  patients enrolled, the endpoint, the control arm, conduct
+  patients enrolled, the endpoint, the control arm, conduct, safety. Search for trials stopped or
+  put on hold for safety as well as those that missed an endpoint
 - Lessons for future trial design that those sources drew, each with its source
 - Search the literature for review articles on failed approaches
 

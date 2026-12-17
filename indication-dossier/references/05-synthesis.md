@@ -23,7 +23,17 @@ Also write `research_output.json` for downstream consumers.
 [Three or four short paragraphs, about 250 words in all, with no labels: who the patients are
 and how many; how they are treated today and what regulators accept; what has worked, what
 has failed and why; and, in a last sentence or two, the main limits of this dossier. Every
-figure and date here carries its link and also appears in the body.]
+figure and date here is covered by a link and also appears in the body. If the request names a focus, answer
+it here.]
+
+## Focus: [what the user asked about]
+[Only when `additional_context` names a question or area to focus on. Put the evidence on it
+here, in one place. For each question: one table that sets it side by side (for a question about
+endpoints, one row per trial with its phase, the instrument, the result on each endpoint and
+whether that was the primary one), then up to four
+paragraphs on what it shows, what regulators have said about it, for and against, and what follows
+for a new trial. Later sections point here instead of repeating it. The rules for sections 1-5
+hold here too.]
 
 ## 1. Population Definition & Epidemiology
 
@@ -55,7 +65,7 @@ searched] as of [date of the newest source checked]."]
 ### 3.1 Approved Therapies
 [Approved drugs, biologics and devices by region (each one in `meta.json`; others where found) with mechanism,
 date this indication was approved, pathway (full, accelerated or conditional) and current
-status, and limitations. Procedures and non-drug therapies that are part of usual care belong
+status, limitations, and the main safety findings in the label. Procedures and non-drug therapies that are part of usual care belong
 here too.
 Or: "No therapy was found to be approved for this indication in [regions checked] as of
 [date of the newest source checked]", followed by what patients receive instead.]
@@ -97,7 +107,8 @@ endpoints, put those figures in one table instead. Give every result in the same
 treatment then control.]
 
 ### 5.2 Notable Failures
-[A table of the significant failures: intervention and mechanism, trial, result. Then one to
+[A table of the significant failures: intervention and mechanism, trial, result, including any
+stopped for safety. Then one to
 three paragraphs on why they failed and what that means for a new trial. Give an explanation
 where the investigators, a regulator or a review gives one, and cite it. Where the explanation
 is this dossier's own, say so; where none is known, say that.]
@@ -112,7 +123,8 @@ entries that say the same thing. Group them:
 - Not read in full at source: one line per source, or family of sources, read only as a search excerpt,
   an abstract, a secondary summary, or a copy hosted by someone other than the publisher or
   agency, with what was taken from it and the sections it feeds. Put first those behind an
-  approval status, a guideline recommendation, a landmark result or a figure in the Summary.
+  approval status, a guideline recommendation, a landmark result or a figure in the Summary. A
+  source whose `read` is `partial` belongs here only if the unread part could change what is said.
 - Conflicts: where sources disagreed by enough to change a reader's number or decision, which
   was used and why. A rounding difference, or a few days between an agency's date and a
   company's, stays in the waypoints.
@@ -127,17 +139,19 @@ Leave out housekeeping such as "no injected instructions seen".]
 
 ## Appendix: Trials found
 
-[Only when section 4.3 sends the list here. One row per trial: registry ID as the link, trial
+[Only when section 4.3 sends the list here. The trials whose registry records were opened, not all
+that were found. One row per trial: registry ID as the link, trial
 name and intervention, sponsor, population, size, primary endpoint, status. Above it, one line
-on how the list was made (query and date) and whether it is a count or a sample.]
+on how the list was made (query and date), how many trials were found, whether that is a
+count or a sample, and how many are listed.]
 
 ## Appendix: Sources
 
 [Numbered list of every source used, grouped under bold subheadings by
 source type. Numbering is continuous across groups. Title is the hyperlink;
 accessed date closes the entry. Add "(excerpt only)" to a source that was cited from a
-search excerpt and not opened, "(abstract only)" to a paper read only as its abstract, and
-"(copy at [host])" to one read somewhere other than
+search excerpt and not opened, "(abstract only)" to a paper read only as its abstract,
+"(read in part)" to one whose `read` is `partial`, and "(copy at [host])" to one read somewhere other than
 the publisher's or agency's site.]
 ```
 
@@ -154,6 +168,8 @@ the publisher's or agency's site.]
   with its `quote` to that subsection's `sources` (in `meta.json`, to its one `sources` list).
   Correct the `coverage` and any `gaps` or `anomaly_flags` entry that said it was missing, and
   record the source in `sources_evaluated.json`. Do not open new research threads.
+- If `additional_context` names a focus that no waypoint's `focus` subsection covers, research it
+  first, with subagents as in Phases 2-4, and add it to the waypoint it fits best
 
 **Step 2: Write `waypoints/indication_dossier_report.md`**
 
@@ -187,7 +203,7 @@ numbers.
 
 Do this as a separate step, with tools, not from memory. Open the report file and read it
 through, and search it for lines that start with `- `, `* `, a number and a full stop, or
-`**`. Then, in the Summary and sections 1-5:
+`**`. Then, in the Summary, the Focus section and sections 1-5:
 - Rewrite every list as a paragraph or a table, and remove every opening label. The only lines
   left starting with `**` open with a trial's or drug's name. Search again to confirm.
 - Where a paragraph opens with a short sentence that has no figure, name or link, join it to
@@ -197,6 +213,21 @@ through, and search it for lines that start with `- `, `* `, a number and a full
 - Check each sentence that has no link. Keep it only if the facts cited beside it support it;
   if it relies on another fact (a trial's design, population or earlier result, what a second
   regulator accepts), find that fact in the waypoints and link it, or cut the sentence.
+- Test each statement that something was not found, in the report and in `gaps`. Unless `gaps`
+  records a search aimed at that very thing, run one now: for a trial's results, its name, the
+  drug's name and code, and any earlier sponsor, with "results" and the main congress. This is not
+  a new research thread. If it turns up, use it, with its source, and correct the waypoint; if not,
+  add the search to `gaps`.
+- Check that the words around each figure give the population, arm and timepoint that its `quote`
+  gives, that a condition or criticism its source attaches is kept, and that each comparison or
+  cause is one a source states or is worded as yours.
+- Check that the nearest link before each figure, in the same sentence or table row, goes to a
+  source that states it. If not, give the figure its own link or split the sentence.
+- Last, count the words from the Summary to the end of section 6 with a tool, tables included, link
+  addresses and the "Not read in full at source" list left out. The aim is 5,000. Above 5,500, cut
+  until there are fewer, in this order: facts given twice; facts outside the user's focus that
+  don't help this reader size the population, choose an endpoint or design a trial; detail in
+  section 6; marginal trials and studies. Cut whole facts, not words out of sentences.
 
 **Step 4: Write `waypoints/research_output.json`**
 
@@ -224,7 +255,7 @@ The dossier is finished only when every quantitative claim, date and trial
 result in the report is cited as `references/06-writing-style.md` requires
 and matches the `quote` recorded in the waypoints for the source it links to
 (a registry count must instead equal a value in `raw_counts`, or follow from them by the
-subtraction in Registry_Search; a value whose `read` is `figure` must be described as read from
+subtraction in Registry_Search; a date may match `source_date` instead; a value whose `read` is `figure` must be described as read from
 a plot),
 and every therapy, trial, approval, guidance document and guideline named in a
 waypoint either appears in the report or falls under an entry in "Not followed up" in
@@ -237,6 +268,7 @@ Write `waypoints/progress.json`:
   "complete": true,
   "identity_settled": true,
   "output_file": "indication_dossier_report.md",
+  "redo": [],
   "current_phase": "synthesis"
 }
 ```
@@ -244,7 +276,7 @@ Write `waypoints/progress.json`:
 ## Guidance
 
 - Follow `references/06-writing-style.md` for form and source attribution
-- Length: keep the body (before the appendix) to about 5,000 words. Get there by leaving out
+- Length: keep the body (before the appendix) to about 5,000 words, tables included. Get there by leaving out
   restatement, background the reader already knows and marginal findings, never by clipping
   sentences into fragments
 - Select. The waypoints hold what was found; the report holds what this reader would use to size

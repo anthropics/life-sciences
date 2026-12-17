@@ -10,10 +10,11 @@ three fields that `references/00-research-standards.md` requires, the source's o
 note of how far it was read. Use exactly these key names:
 
 ```json
-{"source_url": "...", "source_type": "...", "quote": "...", "source_date": "YYYY-MM-DD, YYYY-MM, YYYY or null", "read": "full|abstract|excerpt_only|figure"}
+{"source_url": "...", "source_type": "...", "quote": "...", "source_date": "YYYY-MM-DD, YYYY-MM, YYYY or null", "read": "full|partial|abstract|excerpt_only|figure"}
 ```
 
-Set `read` to `abstract` when only the abstract was read (for example, a paywalled
+Set `read` to `partial` when you read at the source the passages that bear on the finding but not
+the whole document, to `abstract` when only the abstract was read (for example, a paywalled
 paper), `excerpt_only` when only a search excerpt was seen, and `figure` when the value was read
 off a plot; its `quote` is then your reading of the plot, as PDF_Retrieval in the research
 standards sets out.
@@ -28,7 +29,8 @@ were not validated.
 
 Update `current_phase` each time a phase's waypoint is finished; filling a value in Phase 5 does
 not change it. Set `identity_settled` once the user has confirmed the identity, or the run has
-gone on without asking as SKILL.md allows. Values of `current_phase`: `meta_initialization`,
+gone on without asking as SKILL.md allows. `redo` lists finished phases that are to be run again
+(see "Resuming" in SKILL.md). Values of `current_phase`, also used in `redo`: `meta_initialization`,
 `epidemiology_research`, `biology_soc_research`, `regulatory_trials_research`, `synthesis`.
 
 ```json
@@ -36,6 +38,7 @@ gone on without asking as SKILL.md allows. Values of `current_phase`: `meta_init
   "complete": false,
   "identity_settled": false,
   "output_file": null,
+  "redo": [],
   "current_phase": "meta_initialization"
 }
 ```
@@ -46,6 +49,7 @@ When complete:
   "complete": true,
   "identity_settled": true,
   "output_file": "indication_dossier_report.md",
+  "redo": [],
   "current_phase": "synthesis"
 }
 ```
@@ -69,6 +73,9 @@ When complete:
   "sources": [...]
 }
 ```
+
+If the user named a focus, `subsections` in each of the next three files may also hold `focus`, in
+the same shape as the others, for findings on it.
 
 ## epidemiology.json — Section 1 data
 

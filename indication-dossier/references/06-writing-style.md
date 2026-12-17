@@ -24,10 +24,12 @@ A stack of one-line facts leaves that work to the reader.
   or bullet there opens with a bold or italic label ("**Trend.**", "Impact:", "*Lesson:*"); the
   points this skill asks a section to cover are things to say, not labels to print. Bold is
   for a drug or trial name where its own entry begins.
+- Spell out each abbreviation where it first appears, organisations, instruments and statistics
+  included ("adjusted hazard ratio (aHR)"), and don't abbreviate a term used only once or twice.
 - Use no bulleted or numbered lists in the Summary or sections 1-5. Like items go in a
   sentence or a paragraph, or in a table when they share the same fields.
-- Each figure in a table cell carries its own source link, and the text around a table
-  doesn't repeat its cells.
+- A table row links each source once, on the first figure taken from it, and again only where
+  another source's link comes in between. The text around a table doesn't repeat its cells.
 
 Instead of:
 
@@ -63,14 +65,14 @@ references (below), write every link as `[title](url)`;
 when there is no natural claim text, use the source name and document type
 as the title.
 
-One claim per link: each number, date or status carries the link of the source
-that states it, and the linked words say no more than that source does. When a
-sentence combines facts from several sources, link each fact separately. Write
+Link each source once in a sentence, on the first figure or fact taken from it; the figures after
+it, up to the next link, are read as coming from the same source, so order the sentence to make
+that true. The linked words say no more than the source does. When a
+sentence combines facts from several sources, link each source where its fact stands. Write
 an inference or calculation of your own as your own ("this implies…", "by our
 arithmetic…"), outside the link and not straight after it.
 
-Use numbered references `[1]` only when the same source is cited 5+ times or
-when citing several sources for one claim.
+Use numbered references `[1]` only when citing several sources for one claim.
 
 ## What to cite
 
@@ -113,7 +115,7 @@ When sources disagree, cite both and state which one you use and why:
 ## Before finalizing
 
 Confirm every quantitative claim, trial registry ID, date, and efficacy
-figure carries an inline link to a specific (not homepage) URL (a connector's trial
+figure is covered by an inline link to a specific (not homepage) URL (a connector's trial
 count, which has no address, is cited as Registry_Search sets out), and that
 conflicting sources are acknowledged. Do not write "studies show" without
 naming the studies; do not backfill citations after writing.

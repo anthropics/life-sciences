@@ -10,7 +10,7 @@
 
 NEVER fabricate, infer, or guess: trial results or statistics · dates (approval, filing, completion) · prevalence or incidence figures · drug names or approval status.
 
-When data cannot be found after checking the canonical primary source (Drugs@FDA or the product label for approvals, or FDA's CBER product lists for biologics such as cell and gene therapies, the sponsor pipeline page for mechanism/stage, ClinicalTrials.gov for trial details): note the gap in `anomaly_flags` · do NOT create placeholder findings · state "Not found in [the sources checked]" rather than guessing. Write "not publicly available" only when a primary source says so.
+When data cannot be found after checking the canonical primary source (Drugs@FDA or the product label for approvals, or FDA's CBER product lists for biologics such as cell and gene therapies, the sponsor pipeline page for mechanism/stage, ClinicalTrials.gov for trial details): note the gap in `gaps`, with the searches that looked for it (subagents return both) · do NOT create placeholder findings · state "Not found in [the sources checked]" rather than guessing. Write "not publicly available" only when a primary source says so.
 
 **Doubtful_Claims** — If a source's claim contradicts a primary source, another source, or what you believe the established result to be, do not repeat it silently and do not replace it from memory. Check it at the primary source. If that cannot be read, report the claim with its source, say that it is unconfirmed and why you doubt it, note it in `anomaly_flags`, and carry it into section 6 of the report. Subagents return such doubts with their findings.
 

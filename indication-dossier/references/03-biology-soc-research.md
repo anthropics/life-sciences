@@ -38,7 +38,8 @@ currently treated. This covers Sections 2 (Disease Biology) and 3 (Standard of C
 - Web search site:ema.europa.eu for medicines authorised in the EU for this indication, and the
   regulator of each other region in `meta.json` for what is approved there. Note approvals
   elsewhere when they come up
-- For each approved therapy: mechanism, approval year, key limitations. Where more than about ten
+- For each approved therapy: mechanism, approval year, key limitations, and the main safety
+  findings in its current label (boxed warning, warnings, common adverse reactions). Where more than about ten
   are approved, group them by class, and give these for the first and newest in each class and
   for those that guidelines prefer
 - Confirm each approval year you report against the canonical source named in

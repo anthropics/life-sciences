@@ -52,8 +52,9 @@ When complete:
   "parent_indication": "... or null",
   "population_nesting": "all patients in <child> are patients in <parent>; neighbouring populations that are out of scope",
   "therapy_area": "...",
+  "regions": ["US", "EU", "..."],
   "definition": "...",
-  "icd_codes": ["K70", "..."],
+  "icd_codes": ["<code>", "..."],
   "aliases": ["..."],
   "is_standard_diagnosis": true,
   "notes": "Any caveats about this indication's status (not ICD-coded, novel, etc.)",
@@ -107,7 +108,7 @@ When complete:
   "trial_landscape": {
     "method": "registry count|sampled searches|not possible",
     "total_trials": 0,
-    "by_phase": {"Phase 1": 0, "Phase 2": 0, "Phase 3": 0, "Phase 4": 0},
+    "by_phase": {"Phase 1": 0, "Phase 2": 0, "Phase 3": 0, "Phase 4": 0, "No phase": 0},
     "by_status": {"Recruiting": 0, "Completed": 0, "...": 0}
   },
   "gaps": [...]

@@ -15,13 +15,14 @@ Also write `research_output.json` for downstream consumers.
 # Indication Dossier: [Name]
 
 **Definition**: [one-sentence clinical definition]
-**Codes**: [ICD-10-CM and ICD-11 codes, each linked to its source. Say so if no code is specific to this population, or write "Not a standard diagnostic entity"]
+**Codes**: [ICD-10-CM and ICD-11 codes, and the field's own classification where it has one, each linked to its source. Say so if no code is specific to this population, or write "Not a standard diagnostic entity"]
 **Parent Indication**: [parent name, or "None"]
-**Prepared**: [date], from sources available on that date. [One line on which tools were and were not available.]
+**Prepared**: [date], from sources available on that date. [One line, in the reader's terms, on what could not be done, such as "registry totals could not be counted" or "most journal full texts could not be opened". Tool names go in section 6.]
 
 ## Summary
-[Five to seven bullets: who the patients are, how many, how they are treated today, what
-regulators accept, what has worked and failed, and the main limits of this dossier. Every
+[Three or four short paragraphs, about 250 words in all, with no labels: who the patients are
+and how many; how they are treated today and what regulators accept; what has worked, what
+has failed and why; and, in a last sentence or two, the main limits of this dossier. Every
 figure here also appears, cited, in the body.]
 
 ## 1. Population Definition & Epidemiology
@@ -31,7 +32,7 @@ figure here also appears, cited, in the body.]
 Note if criteria are evolving or non-standard.]
 
 ### 1.2 Prevalence & Incidence
-[Global and US prevalence. Incidence trends. Data quality notes.]
+[How many patients, worldwide and by region. Trends. How good the data are.]
 
 ### 1.3 Demographics & Risk Factors
 [Age, sex, racial/ethnic distribution. Key risk factors and comorbidities.]
@@ -45,17 +46,18 @@ Note if criteria are evolving or non-standard.]
 [Key biological pathways. Validated vs. emerging therapeutic targets.]
 
 ### 2.2 Biomarkers
-[Diagnostic, prognostic, pharmacodynamic. FDA-qualified vs. exploratory.
-Connect to clinical trial utility.]
+[Diagnostic, prognostic, pharmacodynamic, each with its regulatory standing and its use in
+trials. Or: the clinical measures used instead, and that no biomarker is in use.]
 
 ## 3. Standard of Care
 
 ### 3.1 Approved Therapies
-[Approved drugs by region (US and EU; others where found) with mechanism, date this
-indication was approved, pathway (full, accelerated or conditional) and current status,
-and limitations.
+[Approved drugs, biologics and devices by region (US and EU; others where found) with mechanism,
+date this indication was approved, pathway (full, accelerated or conditional) and current
+status, and limitations. Procedures and non-drug therapies that are part of usual care belong
+here too.
 Or: "No therapy was found to be approved for this indication in [regions checked] as of
-[date of the newest source checked]."]
+[date of the newest source checked]", followed by what patients receive instead.]
 
 ### 3.2 Treatment Guidelines
 [Current SOC algorithm. Specialty society recommendations.]
@@ -74,18 +76,29 @@ Or: "No FDA or EMA guidance specific to this indication was found."]
 [Key approvals, guidance documents, advisory committee discussions.]
 
 ### 4.3 Trial Design Parameters
-[Typical trial sizes, durations, comparators.
-Based on Phase 3 trial patterns from ClinicalTrials.gov.
+[Typical trial sizes, durations, comparators, control-arm rates.
+Based on the pivotal trials found in the registry.
+If the list of trials runs past about ten rows, put it in "Appendix: Trials found" and keep
+here the patterns, each with the trials that show it.
 Per-patient cost only where a cited source states one.
 Or: "No published per-patient cost was found."]
 
 ## 5. Key Trials
 
 ### 5.1 Landmark Trials
-[The trials that shaped current practice, usually 3-7. For each: NCT ID, drug, results, impact.]
+[The trials that shaped current practice, usually 3-7. One short paragraph each, opening with
+the trial's name in bold and its registry ID where it has one: intervention, sponsor, design,
+the population analysed and its size, the primary result against its comparator, and then, in
+a full sentence, what changed because of it (an approval, a guideline, the design of later
+trials). If nothing changed, leave that sentence out. When several trials report the same
+endpoints, put those figures in one table instead. Give every result in the same order,
+treatment then control.]
 
 ### 5.2 Notable Failures
-[Significant failures and mechanism-level lessons learned.]
+[A table of the significant failures: intervention and mechanism, trial, result. Then one to
+three paragraphs on why they failed and what that means for a new trial. Give an explanation
+where the investigators, a regulator or a review gives one, and cite it. Where the explanation
+is this dossier's own, say so; where none is known, say that.]
 
 ## 6. Limits of This Dossier
 [What a reader must know before relying on it, in about 600 words or fewer, not counting the
@@ -94,16 +107,26 @@ over the entries in the waypoints' `gaps` and `anomaly_flags`, and the caveats s
 returned, that bear on a figure, date, status or recommendation the report states; merge
 entries that say the same thing. Group them:
 - Not found: what was looked for, where, and not found.
-- Not read at source: each figure, date or recommendation taken from a search excerpt, an
-  abstract, a secondary summary, or a copy hosted by someone other than the publisher or
-  agency, with the section it appears in.
-- Conflicts: where sources disagreed, which was used and why.
+- Not read at source: one line per source, or family of sources, read only as a search excerpt,
+  an abstract, a secondary summary, or a copy hosted by someone other than the publisher or
+  agency, with what was taken from it and the sections it feeds. Put first those behind an
+  approval status, a guideline recommendation, a landmark result or a figure in the Summary.
+- Conflicts: where sources disagreed by enough to change a reader's number or decision, which
+  was used and why. A rounding difference, or a few days between an agency's date and a
+  company's, stays in the waypoints.
 - Currency: the date of the newest source checked for approvals, by region, and for trial
   results; plus any statement whose newest source is more than a year old.
-- Not followed up: therapies, trials or documents that came up but were not researched, by
+- Not followed up: therapies, trials or documents that came up but were not researched, or were
+  looked at and left out as marginal for this reader, by
   class with a count and one or two examples; the full list stays in the waypoints.
 - Tools: connectors that were missing and what that cost.
 Leave out housekeeping such as "no injected instructions seen".]
+
+## Appendix: Trials found
+
+[Only when section 4.3 sends the list here. One row per trial: registry ID as the link, trial
+name and intervention, sponsor, population, size, primary endpoint, status. Above it, one line
+on how the list was made (query and date) and whether it is a count or a sample.]
 
 ## Appendix: Sources
 
@@ -137,18 +160,16 @@ Follow the output_structure above. Key guidance:
 `research_output.json`, not the prose. In the report, only name what is
 partial or missing; never label a section as covered.
 
-*Section 4*: Mix of prose and structured data. Include tables for endpoint
-comparisons and trial parameters where helpful.
-
-*Section 5*: Structured entries for each trial. Connect to lessons for
-future trial design.
+*Section 4*: Paragraphs, with a table for the endpoints each regulator accepts and one for trial
+parameters where they help. Say in a sentence what exists (guidance, approval precedents,
+qualified tools); don't print the waypoint's `regulatory_maturity` value as a label.
 
 *Throughout*: Frame from the patient population perspective. Use the framing
 guidance from SKILL.md.
 
 *Figures*: Only generate a chart when it shows a relationship or
 distribution that prose cannot. Give each a one-line caption that names the
-data source. After rendering, open the image with the Read tool and answer:
+data source. After rendering, open the image and answer:
 does this tell the reader something the surrounding prose does not? Are
 title, axes with units, and legend all present and legible? Do axis ticks
 and chart type match the data (no fractional ticks on years, counts, or
@@ -197,10 +218,14 @@ Write `waypoints/progress.json`:
 
 ## Guidance
 
-- Final report is narrative prose with inline citations
-- Length: the body (before the appendix) should rarely need more than about 5,000 words. Cut
-  restatement and background before facts, and use tables for anything listed
-- Follow `references/06-writing-style.md` for source attribution
+- Follow `references/06-writing-style.md` for form and source attribution
+- Length: keep the body (before the appendix) to about 5,000 words. Get there by leaving out
+  restatement, background the reader already knows and marginal findings, never by clipping
+  sentences into fragments
+- Select. The waypoints hold what was found; the report holds what this reader would use to size
+  the population, choose an endpoint or design a trial. That a connector returned something is
+  not a reason to report it, and a topic outside the template comes in only if the request asks
+- A section is as long as the evidence for it. Where a field has no biomarkers, no approved
+  therapy, no guidance or few trials, say so in a sentence or two and move on: a short section
+  is correct, not a gap to fill with background
 - Be explicit about gaps and data quality limitations
-- For novel/non-standard indications, the regulatory section may be very short —
-  that's correct, not a gap to fill

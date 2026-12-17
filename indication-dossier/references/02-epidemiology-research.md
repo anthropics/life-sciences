@@ -10,7 +10,7 @@ and what happens to them over time.
 ## Actions
 
 **Step 1: Diagnostic criteria and population definition**
-- Web search for consensus diagnostic criteria (e.g., EWGSOP2 for sarcopenia, GOLD for COPD)
+- Web search for consensus diagnostic criteria (e.g., GOLD for COPD, the McDonald criteria for multiple sclerosis)
 - Identify how this population is clinically identified and distinguished from related populations
 - Note if criteria are evolving or contested
 - For non-standard indications: document what proxy definitions exist (research criteria,
@@ -18,9 +18,15 @@ and what happens to them over time.
 
 **Step 2: Prevalence and incidence**
 - Search the literature for recent systematic reviews and meta-analyses on prevalence
-- Web search for CDC, WHO, or national registry data
-- Capture: global prevalence, US prevalence, incidence rates, trends over time
-- Distinguish between community-dwelling and clinical populations where relevant
+- Web search for public-health agency, WHO, national registry or patient-registry data
+- Capture the measure that fits the disease course, worldwide and by region, with trends over
+  time: prevalence for a chronic condition; incidence or admissions and case fatality for an
+  acute one; birth prevalence for a congenital one; incidence and survival for a cancer
+- Give each estimate with the case definition and the population it describes (general
+  population, people in care, a registry, a claims database); estimates made under different
+  definitions are not comparable
+- If no source counts this population directly, give the parent population's figure and the
+  share, each cited, and show the product as your own arithmetic
 - Note data quality: are estimates from large epidemiological studies or small single-center studies?
 
 **Step 3: Demographics and risk factors**

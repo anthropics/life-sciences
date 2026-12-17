@@ -17,22 +17,30 @@ mkdir -p "<workdir>/waypoints"
 **Step 2: Resolve indication identity**
 - Web search for the indication name to confirm:
   - Standard clinical definition (if one exists)
-  - ICD-10 codes (if applicable)
-  - Common aliases and alternative names
+  - ICD-10-CM and ICD-11 codes (if applicable), and the field's own classification where it has one
+  - Common aliases, former names and alternative spellings; later phases search under each, because
+    older sources use older names
   - Whether this is a recognized diagnostic entity or a biological state/concept
-- Note: some indications are not standard diagnoses (e.g., "immunosenescence",
-  "ageing", "GLP-1 induced sarcopenia") — document this explicitly
+- Note: some indications are not standard diagnoses (see "Framing" in SKILL.md) —
+  document this explicitly
 
 **Step 3: Establish hierarchy**
 - Identify the parent indication from the input (additional_context may contain this)
 - Understand where this fits in the clinical taxonomy (therapy area, condition class)
 - Note cross-cutting classifications if applicable
+- Record the regions the dossier covers: the US and EU, plus any the user named and any where
+  most patients live or most trials run. Wherever this skill names a US or EU body (FDA, EMA,
+  CDC, Drugs@FDA, ClinicalTrials.gov), use its counterpart for the other regions too
+- If the name covers groups that are treated or regulated differently, list them at the identity
+  check and ask which to cover. With no reply, cover the whole at overview depth and say so in
+  the Summary
 
 **Step 4: Quick trial landscape scan**
-- Search the trial registry for this indication
+- Search the trial registry for this indication, under its current name and each alias
 - Record total count, phase distribution, and status distribution if the registry tool can
   count. If it cannot, record the trials you sampled, say that they are a sample, and never
-  present a sample as a total
+  present a sample as a total. If the search cannot isolate this population (a subtype, a line
+  of therapy, a cause), say that the count is for the broader term
 - This gives a rough sense of how mature the indication is clinically
 
 **Step 5: Write outputs**

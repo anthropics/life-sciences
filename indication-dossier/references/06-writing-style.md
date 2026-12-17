@@ -1,12 +1,63 @@
 # Writing Style
 
-Write for a clinical-development reader: present the facts clearly and
-completely.
+Write for a clinical-development reader: a physician or scientist with years in drug
+development, perhaps new to this disease, who will read the dossier through before a
+portfolio or trial-design discussion and come back to it to look things up. They want what
+is established, how firmly, and what follows for a programme in these patients. They stop
+trusting a report that reads like notes.
+
+## Prose
+
+Write sections 1-5 as paragraphs under the template's headings, with tables for figures that
+are read side by side. A paragraph takes one question (how many patients are there?), gives
+the best answer first and then what qualifies it, and says how the facts bear on each other.
+A stack of one-line facts leaves that work to the reader.
+
+- Write paragraphs of three to six full sentences, and join facts that belong together with
+  the word that relates them (because, but, so, whereas, which). A sentence under ten words
+  usually belongs inside its neighbour. Don't drop words to save space ("Limitations: GI
+  effects, no outcome data").
+- Begin a paragraph with its first fact and end it on its last. Don't open with a line that
+  only announces the topic ("Genetics matters."), or close on one that restates the
+  paragraph or turns it into a maxim.
+- In the Summary and sections 1-5 the template's headings are the only labels. No paragraph
+  or bullet there opens with a bold or italic label ("**Trend.**", "Impact:", "*Lesson:*"); the
+  points this skill asks a section to cover are things to say, not labels to print. Bold is
+  for a drug or trial name where its own entry begins.
+- Bullets are for short lists of like items, one to three sentences each, not nested. A list
+  of drugs or trials with the same fields is a table.
+- Each figure in a table cell carries its own source link, and the text around a table
+  doesn't repeat its cells.
+- Before finishing, check that in sections 1-5 more of the words sit in paragraphs than in
+  bullets and that no line opens with a label (a bold drug or trial name is not one), and fix
+  what fails.
+
+Instead of:
+
+> **Prevalence.** Estimates vary widely. [2.1%](https://journal.example/meta-analysis). [0.8%, claims data](https://agency.example/report). Under-diagnosis is the real story.
+
+write:
+
+> Pooled across population studies, prevalence is [2.1%](https://journal.example/meta-analysis), but a national claims analysis finds only [0.8%](https://agency.example/report). The population studies screened everyone and the claims count only people with a coded diagnosis, so the gap suggests that most patients are never diagnosed. The higher figure is the better guide to how many patients exist, and the lower one to how many a trial could find through records.
+
+## Interpretation
+
+Give an interpretation where it follows from the facts just cited and a specialist would not
+already take it for granted ("Quality calibration" in the research standards is the test; a
+remark that would hold for any disease fails it). Give it once, beside its evidence, and say
+whose it is: a named source's, with the link, or yours, worded as yours. Most paragraphs
+need none. Give the reason for a regulator's decision (an approval, a refusal, a withdrawal)
+only as the regulator or another source states it. Don't invent a grading scheme (tiers,
+"strong / moderate / thin"): say what the evidence is, such as approved, positive phase 3,
+one phase 2, animal data only. Quote a source's words only where the wording itself matters:
+a labelled indication, a regulator's finding, a guideline's recommendation.
 
 ## Inline citation format
 
 Cite every factual claim, except those listed under "Don't cite" below, with an
-inline markdown link: `[descriptive claim text](source_url)`. Apart from numbered
+inline markdown link: `[claim words](source_url)`. Link the fewest words that carry the claim
+(the figure with its unit, the date, the status, the source's name), usually two to six, so
+that the sentence reads normally with the markup taken away. Apart from numbered
 references (below), write every link as `[title](url)`;
 when there is no natural claim text, use the source name and document type
 as the title.
@@ -36,6 +87,19 @@ Link to the exact page, never a homepage.
 - ClinicalTrials.gov: `https://clinicaltrials.gov/study/NCT########`
 - PubMed: `https://pubmed.ncbi.nlm.nih.gov/<PMID>/` (prefer PMID over DOI redirect)
 - Company: the specific press release or presentation URL
+
+## Sources not read in full
+
+Sections 1-5 report what is known about the disease. How the research went (tools, connectors,
+queries, pages that would not open) belongs in section 6, and never in link text. "No US
+incidence estimate was found" is a finding and stays in the body.
+
+A figure, date, status or recommendation taken from a search excerpt, a secondary summary or a
+copy on another site carries a dagger straight after its link, `[23% vs 12%](url)†`, in place
+of "(excerpt only)", "(copy at …)" or "via a review". Explain it once under the **Prepared**
+line ("† not read at its source; see section 6"); section 6 and the appendix say how each
+source was read. For an approval status or a landmark trial's primary result, say it in words
+as well ("according to the sponsor's release").
 
 ## Conflicting sources
 

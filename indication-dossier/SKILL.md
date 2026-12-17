@@ -23,16 +23,16 @@ from the patient perspective: "Who are these patients?"; "How are these
 patients identified and managed?"; population nesting: "all patients in
 {child} are patients in {parent}".
 
-Some indications don't map to ICD codes or standard disease definitions:
-"immunosenescence" is a biological state, not a billable diagnosis; "ageing"
-is not an FDA-accepted indication; "GLP-1 induced sarcopenia" is an
-iatrogenic population. Note these distinctions explicitly. They matter for
-regulatory path and trial design.
+Some indications don't map to ICD codes or standard disease definitions: a
+biological state ("immunosenescence"), a condition no regulator accepts as an
+indication ("ageing"), a population created by another treatment, or one
+defined by a biomarker, a line of therapy, an age group or a care setting.
+Say which kind this is. It matters for epidemiology, regulatory path and trial design.
 
 ## Inputs
 
-- **`indication`** (required) — indication name (e.g., "sarcopenia",
-  "idiopathic pulmonary fibrosis").
+- **`indication`** (required) — indication name, as broad or narrow as wanted (e.g.,
+  "idiopathic pulmonary fibrosis", "paediatric Crohn's disease").
 - **`additional_context`** (optional) — areas to focus on, parent
   indication, or other framing.
 - **`workdir`** (optional) — where the waypoints and the final report go.
@@ -44,13 +44,13 @@ regulatory path and trial design.
 |---|---|
 | ClinicalTrials.gov | A clinical trials MCP server or connector, if available |
 | Literature | A PubMed MCP server or connector, if available |
-| Web | Web search and web fetch: FDA and EMA guidance and approval pages, treatment guidelines (NCCN, AASLD, specialty societies), CDC and WHO epidemiology pages |
+| Web | Web search and web fetch: regulators' guidance and approval pages (FDA, EMA), treatment guidelines from specialty societies and national bodies, public-health epidemiology pages (CDC, WHO) |
 | Documents | Web fetch reads a remote page or PDF as text; see the research standards for PDFs whose figures carry the data |
-| Parallel research | If a subagent tool is available, use it for Phases 2-4: one subagent per source family in a phase, each given its part of the phase's reference file, the research standards and `meta.json`. Tell each one to return findings rather than write waypoint files, and to return with them every URL it tried and how far it got (read in full, abstract only, excerpt only, failed) and every caveat about a source. Running the same searches yourself, in turn, is the fallback for when no subagent tool exists; it covers less ground |
+| Parallel research | If a subagent tool is available, use it for Phases 2-4: one subagent per source family in a phase, each given its part of the phase's reference file, the research standards and `meta.json`. Tell each one to return findings rather than write waypoint files, and to return with them every URL it tried and how far it got (read in full, abstract only, excerpt only, failed) and every caveat about a source. Name the tools each one should use: a subagent may not inherit the session's connectors or web tools, and one that lacks them must say so and return, not answer from memory. Running the same searches yourself, in turn, is the fallback for when no subagent tool exists; it covers less ground |
 
-If a clinical trials or PubMed connector isn't available, say so and fall back to the public sites, recording what the fallback loses. For a trial record, fetch `https://clinicaltrials.gov/api/v2/studies/<NCT ID>`, which returns the record as JSON; the `https://clinicaltrials.gov/study/<NCT ID>` page returns no trial data to a plain fetch, though it is still the link to cite. For literature, use web search and pubmed.ncbi.nlm.nih.gov.
+If a clinical trials or PubMed connector isn't available, say so and fall back to the public sites, recording what the fallback loses. For a trial record, fetch `https://clinicaltrials.gov/api/v2/studies/<NCT ID>`, which returns the record as JSON; the `https://clinicaltrials.gov/study/<NCT ID>` page returns no trial data to a plain fetch, though it is still the link to cite. To search or count, fetch `https://clinicaltrials.gov/api/v2/studies?query.cond=<indication>&countTotal=true&pageSize=100&fields=NCTId,BriefTitle,Phase,OverallStatus,StartDate`, adding `&aggFilters=phase:3` to keep one phase, and state the query and date with any count. For literature, use web search and pubmed.ncbi.nlm.nih.gov.
 
-If web search or web fetch isn't available, stop before Phase 1 and say which is missing. The dossier rests on sources read in this run; never write it from memory.
+Tool names differ between products. The skill needs a way to search the web and a way to open a page it finds; connectors alone are not enough, because approvals, guidance and guidelines are read on the web. If either is missing, stop before Phase 1 and say which. The dossier rests on sources read in this run; never write it from memory.
 
 ## Output layout
 
@@ -89,7 +89,7 @@ found and what's uncertain. Then go straight on.
 
 Apart from asking before a download (see the research standards), the one
 stop is after Phase 1. When `meta.json` is written, show the resolved
-identity (name and aliases, codes, parent, what is in and out of scope; this
+identity (name and aliases, codes, parent, regions, what is in and out of scope; this
 may run past 200 words) and ask the user to **proceed**, **revise the
 identity** or **stop**. Ask even when the name is unambiguous: this is also
 where the user narrows the population. Skip the question only if the request

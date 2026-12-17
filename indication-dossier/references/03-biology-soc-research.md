@@ -24,25 +24,35 @@ currently treated. This covers Sections 2 (Disease Biology) and 3 (Standard of C
   FDA's Biomarker Qualification and Drug Development Tool programs, and EMA's qualification
   opinions), accepted in guidance or by approval precedent, cleared or approved as a test,
   or exploratory
+- If the condition is diagnosed or followed by clinical assessment rather than a biomarker,
+  describe those measures here and say that no biomarker is in use; do not fill the section with
+  exploratory markers
 - This directly informs Section 4 (endpoints)
 
 **Step 3: Approved therapies**
-- Web search site:fda.gov for approved drugs for this indication
+- Web search site:fda.gov for approved drugs and biologics for this indication, and for cleared
+  or approved devices where devices are part of care
+- Where care rests on surgery, procedures, devices, behavioural therapy or supportive care,
+  describe it as fully as drugs: it is what a new therapy will be compared with. It may have no
+  approval to cite; cite the guideline or trial behind it
 - Web search site:ema.europa.eu for medicines authorised in the EU for this indication; note
   approvals in other regions when they come up
-- For each approved therapy: mechanism, approval year, key limitations
-- Confirm each approval year against the canonical source named in
+- For each approved therapy: mechanism, approval year, key limitations. Where more than about ten
+  are approved, group them by class, and give these for the first and newest in each class and
+  for those that guidelines prefer
+- Confirm each approval year you report against the canonical source named in
   `references/00-research-standards.md` (Drugs@FDA, or FDA's CBER product lists). A drug
   first approved for another condition may have gained this indication later, so
   record the year this indication was approved
 - Note if therapies are approved for this specific indication or used off-label; the
   indications section of the current label settles it, and the label also shows any
-  boxed warning
+  boxed warning. Say where the labelled population is wider or narrower than this one
 - Identify major drug classes and their positioning (first-line, second-line, etc.)
-- For indications with no approved therapies: state this explicitly
+- For indications with no approved therapies: state this explicitly, and say what patients receive instead
 
 **Step 4: Treatment guidelines**
-- Web search for specialty society guidelines (NCCN, AASLD, ATS/ERS, AGS, etc.)
+- Web search for the guidelines that clinicians in this field follow: specialty societies, and
+  national or international bodies
 - If a guideline's own text cannot be opened, use the society's summary or a peer-reviewed
   article that quotes it, and say in section 6 that the guideline itself was not read. Do not
   cite a drug's promotional site for what a guideline recommends

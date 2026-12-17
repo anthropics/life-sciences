@@ -10,6 +10,7 @@ This marketplace provides skills for life sciences research. Skills are domain-s
 
 # Install skills
 /plugin install clinical-trial-protocol@life-sciences
+/plugin install indication-dossier@life-sciences
 /plugin install scientific-problem-selection@life-sciences
 /plugin install binder-gauntlet@life-sciences
 ```
@@ -20,6 +21,11 @@ This marketplace provides skills for life sciences research. Skills are domain-s
 **Plugin ID**: `clinical-trial-protocol@life-sciences`
 
 Generate FDA/NIH-compliant clinical trial protocols for medical devices or drugs.
+
+### Indication Dossier
+**Plugin ID**: `indication-dossier@life-sciences`
+
+Write a cited dossier on one therapeutic indication: its patients, epidemiology, biology, standard of care, regulatory path and key trials. Needs web search and web fetch; uses clinical trials and PubMed connectors if you have them.
 
 ### Scientific Problem Selection
 **Plugin ID**: `scientific-problem-selection@life-sciences`

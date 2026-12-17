@@ -32,7 +32,7 @@ jobs:
 
       - name: Run Claude Code
         id: claude
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296 (sha-pinned)
         with:
           # Don't run on pull requests from forks, whoever mentions @claude
           allow_fork_prs: "false"

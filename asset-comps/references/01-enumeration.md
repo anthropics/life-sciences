@@ -116,11 +116,13 @@ that it shows in the report's Gaps, and don't count it as searched.
 Assign threat level to each competitor (1=highest priority for research). If a
 competitor fits more than one level, use the highest one its target, mechanism
 class or stage reaches, but "ahead of the subject asset" applies only to
-programs with the same target or mechanism class:
+programs with the same target or mechanism class. Withdrawn, discontinued or
+failed programs are the exception: they are never Level 1, whatever their
+target or stage, and follow the rule under Level 4:
 
 **Level 1** (direct threats — must research exhaustively):
 
-- Same target programs, at any stage
+- Same target programs that are still active, at any stage
 - Target-specific SOC (marketed competitors with same mechanism)
 - Phase III programs, and programs under regulatory review, in the indication
 - Same target or mechanism class programs ahead of the subject asset

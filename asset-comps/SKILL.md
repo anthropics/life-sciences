@@ -29,7 +29,7 @@ Builds a comprehensive competitive map for a therapeutic asset: finds the compet
 - **`asset`** (required): the subject asset (INN, code name or trade name).
 - **`indication`** (required): the indication the asset is developed for.
 - **`additional_context`** (optional): focus areas, known competitors to anchor on, or other framing.
-- **`workdir`** (optional): where to write waypoints and the final report. Defaults to `asset-comps-<asset-slug>/` in the current working directory.
+- **`workdir`** (optional): where to write waypoints and the final report. Defaults to `asset-comps-<asset-slug>-<indication-slug>/` in the current working directory.
 
 ## Tools this skill expects
 
@@ -90,7 +90,7 @@ Read `references/02-research.md`. Research each competitor, with depth scaled to
 
 ### Phase 3: Synthesis
 
-Read `references/03-synthesis.md` and `references/04-writing-style.md`. Choose the organizational framework (line of therapy, patient segment or mechanism class). Turn `enumeration.json` and `findings.json` into `waypoints/competitive_map.md`, and mark `progress.json` complete. Send the report path and a one-paragraph headline: the top direct threats, where the subject asset fits, and the projected landscape at likely launch.
+Read `references/03-synthesis.md` and `references/04-writing-style.md`. Choose the organizational framework (line of therapy, patient segment or mechanism class). Turn `enumeration.json` and `findings.json` into `waypoints/competitive_map.md`, and mark `progress.json` complete. Send the report path and a one-paragraph headline: the top direct threats, where the subject asset fits, and the projected landscape at likely launch. If the user asked for the map itself as the reply, send the file's text word for word instead.
 
 ## Rules
 

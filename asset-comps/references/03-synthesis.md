@@ -27,8 +27,7 @@ can say why one fact matters for the next. A stack of bullets can't.
   or two sentences, and don't nest them.
 - Don't split one drug's description into labelled parts ("Efficacy:", "Safety:", "Limitations:"), whether
   as bullets or as one-line paragraphs.
-- Check before finishing: find every bullet outside those three places and rewrite it as a sentence or a
-  table row.
+- Check this after writing, as step 4 under Outputs says.
 
 ```markdown
 # [Asset Name] ([Company]): [Stage] [Mechanism] for [Indication]
@@ -161,7 +160,7 @@ pipeline program also gets a row in the Pipeline table):
 
 - Mechanism, stage, key data, differentiation, timeline
 
-**For withdrawn** (one row in the Withdrawn/Failed table):
+**For withdrawn, at any level** (one row in the Withdrawn/Failed table, and no paragraph of its own):
 
 - What happened, why, lessons for subject asset
 
@@ -208,7 +207,10 @@ refer to it by name, with only the point that section adds.
 1. Read `waypoints/enumeration.json` and `waypoints/findings.json`
 2. Determine organizational framework based on indication
 3. Write `<workdir>/waypoints/competitive_map.md`
-4. Update `waypoints/progress.json`:
+4. Search the written file for lines that start with `-`, `*` or a number and a dot. Rewrite every one
+   outside "Other programs", Gaps and Sources as sentences or a table row, then search again until none
+   are left. Don't skip this step: first drafts usually have some
+5. Update `waypoints/progress.json`:
    ```json
    {
      "complete": true,
@@ -216,5 +218,7 @@ refer to it by name, with only the point that section adds.
      "current_phase": "synthesis"
    }
    ```
-5. Send the report path and a one-paragraph headline to the user. If the user
+6. Send the report path and a one-paragraph headline to the user. If the user
+   asked for the map itself as the reply, send the file's text word for word
+   instead. Don't reformat it, and don't break its paragraphs into lists. If the user
    asks for changes, set `complete` back to false until they're written

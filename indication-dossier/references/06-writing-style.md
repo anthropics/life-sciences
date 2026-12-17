@@ -24,13 +24,10 @@ A stack of one-line facts leaves that work to the reader.
   or bullet there opens with a bold or italic label ("**Trend.**", "Impact:", "*Lesson:*"); the
   points this skill asks a section to cover are things to say, not labels to print. Bold is
   for a drug or trial name where its own entry begins.
-- Bullets are for short lists of like items, one to three sentences each, not nested. A list
-  of drugs or trials with the same fields is a table.
+- Use no bulleted or numbered lists in the Summary or sections 1-5. Like items go in a
+  sentence or a paragraph, or in a table when they share the same fields.
 - Each figure in a table cell carries its own source link, and the text around a table
   doesn't repeat its cells.
-- Before finishing, check that in sections 1-5 more of the words sit in paragraphs than in
-  bullets and that no line opens with a label (a bold drug or trial name is not one), and fix
-  what fails.
 
 Instead of:
 
@@ -38,7 +35,9 @@ Instead of:
 
 write:
 
-> Pooled across population studies, prevalence is [2.1%](https://journal.example/meta-analysis), but a national claims analysis finds only [0.8%](https://agency.example/report). The population studies screened everyone and the claims count only people with a coded diagnosis, so the gap suggests that most patients are never diagnosed. The higher figure is the better guide to how many patients exist, and the lower one to how many a trial could find through records.
+> Pooled across population studies, prevalence is [2.1%](https://journal.example/meta-analysis), but a national claims analysis finds only [0.8%](https://agency.example/report). The population studies screened everyone and the claims count only people with a coded diagnosis, so the gap suggests that most patients are never diagnosed.
+
+The example shows form only. Don't reuse its wording or its conclusion.
 
 ## Interpretation
 
@@ -47,7 +46,9 @@ already take it for granted ("Quality calibration" in the research standards is 
 remark that would hold for any disease fails it). Give it once, beside its evidence, and say
 whose it is: a named source's, with the link, or yours, worded as yours. Most paragraphs
 need none. Give the reason for a regulator's decision (an approval, a refusal, a withdrawal)
-only as the regulator or another source states it. Don't invent a grading scheme (tiers,
+only as the regulator or another source states it. Don't widen what a source covers: one
+body's decision holds for its own jurisdiction, a guideline is not a funding decision, and a
+figure applies to the population it was measured in. Don't invent a grading scheme (tiers,
 "strong / moderate / thin"): say what the evidence is, such as approved, positive phase 3,
 one phase 2, animal data only. Quote a source's words only where the wording itself matters:
 a labelled indication, a regulator's finding, a guideline's recommendation.

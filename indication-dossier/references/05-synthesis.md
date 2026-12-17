@@ -23,7 +23,7 @@ Also write `research_output.json` for downstream consumers.
 [Three or four short paragraphs, about 250 words in all, with no labels: who the patients are
 and how many; how they are treated today and what regulators accept; what has worked, what
 has failed and why; and, in a last sentence or two, the main limits of this dossier. Every
-figure here also appears, cited, in the body.]
+figure and date here carries its link and also appears in the body.]
 
 ## 1. Population Definition & Epidemiology
 
@@ -177,7 +177,22 @@ categories; no misleading scales)? If any answer is no, or you cannot look at
 the image, delete the figure rather than regenerating; a table can carry the
 numbers.
 
-**Step 3: Write `waypoints/research_output.json`**
+**Step 3: Edit the report**
+
+Do this as a separate step, with tools, not from memory. Open the report file and read it
+through, and search it for lines that start with `- `, `* `, a number and a full stop, or
+`**`. Then, in the Summary and sections 1-5:
+- Rewrite every list as a paragraph or a table, and remove every opening label. The only lines
+  left starting with `**` open with a trial's or drug's name. Search again to confirm.
+- Where a paragraph opens with a short sentence that has no figure, name or link, join it to
+  the fact that follows or delete it. Do the same for a last sentence that only restates or
+  sums up.
+- Give a result, date or status in full once in the body, and point to that section elsewhere.
+- Check each sentence that has no link. Keep it only if the facts cited beside it support it;
+  if it relies on another fact (a trial's design, population or earlier result, what a second
+  regulator accepts), find that fact in the waypoints and link it, or cut the sentence.
+
+**Step 4: Write `waypoints/research_output.json`**
 
 This file is an index for downstream use. Do not copy the waypoints' contents into it.
 ```json
@@ -195,7 +210,7 @@ This file is an index for downstream use. Do not copy the waypoints' contents in
 }
 ```
 
-**Step 4: Mark complete**
+**Step 5: Mark complete**
 
 CRITICAL: Write `waypoints/indication_dossier_report.md` FIRST, then this step.
 

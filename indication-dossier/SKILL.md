@@ -134,7 +134,8 @@ Read `references/05-synthesis.md` and `references/06-writing-style.md`. Read
 all four consolidated waypoint files. Write
 `waypoints/indication_dossier_report.md` — narrative sections in the order
 the synthesis reference specifies, with inline citations per the style guide
-— and `waypoints/research_output.json`. Before writing, list the single values
+— then open it again and edit it (Step 3 of the synthesis reference), and write
+`waypoints/research_output.json`. Before writing, list the single values
 still missing from waypoint fields (an approval year, an NCT ID, a primary
 endpoint, a decision date) and try one targeted look-up for each. Do not open
 new research threads in this phase: anything broader than a single value, name

@@ -6,15 +6,17 @@ also include an `anomaly_flags` list for failed URLs, suspected injected
 instructions and other problems with sources.
 
 Every `sources` list inside a subsection holds one entry per finding, with the
-three fields that `references/00-research-standards.md` requires and a note of how
-far the source was read. Use exactly these key names:
+three fields that `references/00-research-standards.md` requires, the source's own date and a
+note of how far it was read. Use exactly these key names:
 
 ```json
-{"source_url": "...", "source_type": "...", "quote": "...", "read": "full|abstract|excerpt_only"}
+{"source_url": "...", "source_type": "...", "quote": "...", "source_date": "YYYY-MM-DD, YYYY-MM, YYYY or null", "read": "full|abstract|excerpt_only|figure"}
 ```
 
 Set `read` to `abstract` when only the abstract was read (for example, a paywalled
-paper), and `excerpt_only` when only a search excerpt was seen.
+paper), `excerpt_only` when only a search excerpt was seen, and `figure` when the value was read
+off a plot; its `quote` is then your reading of the plot, as PDF_Retrieval in the research
+standards sets out.
 
 `quote` is a single string. If one source supports several findings, add one
 entry per quote; never put two quoted strings in one value. After writing a
@@ -24,12 +26,15 @@ were not validated.
 
 ## progress.json — Where the run has got to
 
-Update `current_phase` each time a waypoint is written. Values: `meta_initialization`,
+Update `current_phase` each time a phase's waypoint is finished; filling a value in Phase 5 does
+not change it. Set `identity_settled` once the user has confirmed the identity, or the run has
+gone on without asking as SKILL.md allows. Values of `current_phase`: `meta_initialization`,
 `epidemiology_research`, `biology_soc_research`, `regulatory_trials_research`, `synthesis`.
 
 ```json
 {
   "complete": false,
+  "identity_settled": false,
   "output_file": null,
   "current_phase": "meta_initialization"
 }
@@ -39,6 +44,7 @@ When complete:
 ```json
 {
   "complete": true,
+  "identity_settled": true,
   "output_file": "indication_dossier_report.md",
   "current_phase": "synthesis"
 }
@@ -50,6 +56,7 @@ When complete:
 {
   "indication_name": "...",
   "parent_indication": "... or null",
+  "additional_context": "focus areas, scope and other instructions the user gave, in their words, or null",
   "population_nesting": "all patients in <child> are patients in <parent>; neighbouring populations that are out of scope",
   "therapy_area": "...",
   "regions": ["US", "EU", "..."],
@@ -127,7 +134,7 @@ the report's final check compares these counts with `raw_counts`, not with a `qu
 ```json
 {
   "sources": [
-    {"title": "...", "url": "...", "source_type": "...", "date_accessed": "...", "result": "success|abstract|excerpt_only|partial|failed"}
+    {"title": "...", "url": "...", "source_type": "...", "source_date": "... or null", "date_accessed": "...", "result": "success|abstract|excerpt_only|partial|failed"}
   ]
 }
 ```

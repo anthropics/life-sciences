@@ -95,12 +95,13 @@ Sections 1-5 report what is known about the disease. How the research went (tool
 queries, pages that would not open) belongs in section 6, and never in link text. "No US
 incidence estimate was found" is a finding and stays in the body.
 
-A figure, date, status or recommendation taken from a search excerpt, a secondary summary or a
-copy on another site carries a dagger straight after its link, `[23% vs 12%](url)†`, in place
-of "(excerpt only)", "(copy at …)" or "via a review". Explain it once under the **Prepared**
-line ("† not read at its source; see section 6"); section 6 and the appendix say how each
+A figure, date, status or recommendation taken from a search excerpt, a paper's abstract alone, a
+secondary summary or a copy on another site carries a dagger straight after its link,
+`[23% vs 12%](url)†`, in place of "(excerpt only)", "(abstract only)", "(copy at …)" or "via a
+review". Explain it once under the **Prepared** line ("† not read in full at its source; see section 6"); section 6 and the appendix say how each
 source was read. For an approval status or a landmark trial's primary result, say it in words
-as well ("according to the sponsor's release").
+as well ("according to the sponsor's release"). Do the same for a value that you read off a plot
+("about 68%, read from the published curve"), since it is an estimate.
 
 ## Conflicting sources
 

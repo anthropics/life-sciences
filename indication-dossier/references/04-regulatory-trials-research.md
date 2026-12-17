@@ -10,10 +10,11 @@ This covers Sections 4 (Regulatory Path) and 5 (Key Trials).
 
 ## Actions
 
-**Step 1: FDA/EMA accepted endpoints**
+**Step 1: Endpoints regulators accept**
 - Web search site:fda.gov for guidance documents specific to this indication
   (e.g., `"FDA guidance" "[indication]" clinical trial endpoints`)
 - Web search site:ema.europa.eu for EMA guidelines and assessment reports for this indication
+- Do the same for the regulator of each other region in `meta.json`
 - Identify primary endpoints used in successful registrational trials
 - Distinguish: clinical endpoints vs. surrogate endpoints vs. PROs
 - Note any endpoints that are "reasonably likely to predict clinical benefit"
@@ -21,7 +22,8 @@ This covers Sections 4 (Regulatory Path) and 5 (Key Trials).
 - For indications without disease-specific guidance: note this, and check whether approval precedents exist before calling the path novel
 
 **Step 2: Regulatory precedents**
-- Web search site:fda.gov for approval packages related to this indication
+- Web search site:fda.gov for approval packages related to this indication, site:ema.europa.eu for
+  EU assessment reports, and the regulator of each other region in `meta.json`
 - What endpoints led to approval? What trial designs were accepted?
 - Which expedited, orphan, paediatric or other special programmes have been used here?
 - Relevant advisory committee discussions or Complete Response Letters
@@ -94,5 +96,5 @@ run for the same name, aliases and scope.
   or 5.2), even if practice has not changed yet. Before writing the waypoint, run at least
   one web search for regulatory news and one for trial results in this indication, each
   limited to the last 24 months
-- Three source families side by side, with subagents as SKILL.md sets out: web search site:fda.gov for guidance/approvals,
+- Three source families side by side, with subagents as SKILL.md sets out: web search of each region's regulator (site:fda.gov, site:ema.europa.eu and any other) for guidance/approvals,
   the registry for trial patterns, the literature for reviews of trial history

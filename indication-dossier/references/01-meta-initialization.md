@@ -29,8 +29,8 @@ mkdir -p "<workdir>/waypoints"
 - Understand where this fits in the clinical taxonomy (therapy area, condition class)
 - Note cross-cutting classifications if applicable
 - Record the regions the dossier covers: the US and EU, plus any the user named and any where
-  most patients live or most trials run. Wherever this skill names a US or EU body (FDA, EMA,
-  CDC, Drugs@FDA, ClinicalTrials.gov), use its counterpart for the other regions too
+  most patients live or most trials run. Later phases cover each one, as Names_And_Regions in the
+  research standards sets out
 - If the name covers groups that are treated or regulated differently, list them at the identity
   check and ask which to cover. With no reply, cover the whole at overview depth and say so in
   the Summary
@@ -48,7 +48,9 @@ mkdir -p "<workdir>/waypoints"
 - This gives a rough sense of how mature the indication is clinically
 
 **Step 5: Write outputs**
-- Write `waypoints/meta.json` with indication identity
+- Write `waypoints/meta.json` with indication identity. Put the user's focus areas and other
+  instructions in `additional_context`, in their words, and add any they give later, at the
+  identity check or after it: later phases, subagents and resumed sessions see only this file
 - Initialize `waypoints/sources_evaluated.json`
 
 ## Guidance

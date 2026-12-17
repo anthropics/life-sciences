@@ -25,8 +25,8 @@ currently treated. This covers Sections 2 (Disease Biology) and 3 (Standard of C
   opinions), accepted in guidance or by approval precedent, cleared or approved as a test,
   or exploratory
 - If the condition is diagnosed or followed by clinical assessment rather than a biomarker,
-  describe those measures here and say that no biomarker is in use; do not fill the section with
-  exploratory markers
+  describe those measures here and, after a search for one, say that no biomarker in use was found
+  and where you looked (see Absence_Claims); do not fill the section with exploratory markers
 - This directly informs Section 4 (endpoints)
 
 **Step 3: Approved therapies**
@@ -35,13 +35,15 @@ currently treated. This covers Sections 2 (Disease Biology) and 3 (Standard of C
 - Where care rests on surgery, procedures, devices, behavioural therapy or supportive care,
   describe it as fully as drugs: it is what a new therapy will be compared with. It may have no
   approval to cite; cite the guideline or trial behind it
-- Web search site:ema.europa.eu for medicines authorised in the EU for this indication; note
-  approvals in other regions when they come up
+- Web search site:ema.europa.eu for medicines authorised in the EU for this indication, and the
+  regulator of each other region in `meta.json` for what is approved there. Note approvals
+  elsewhere when they come up
 - For each approved therapy: mechanism, approval year, key limitations. Where more than about ten
   are approved, group them by class, and give these for the first and newest in each class and
   for those that guidelines prefer
 - Confirm each approval year you report against the canonical source named in
-  `references/00-research-standards.md` (Drugs@FDA, or FDA's CBER product lists). A drug
+  `references/00-research-standards.md` (Drugs@FDA, or FDA's CBER product lists), or the
+  regulator's own register for another region. A drug
   first approved for another condition may have gained this indication later, so
   record the year this indication was approved
 - Note if therapies are approved for this specific indication or used off-label; the
@@ -57,7 +59,7 @@ currently treated. This covers Sections 2 (Disease Biology) and 3 (Standard of C
   article that quotes it, and say in section 6 that the guideline itself was not read. Do not
   cite a drug's promotional site for what a guideline recommends
 - Current standard of care algorithm
-- How guidelines differ between regions (US vs EU) if relevant
+- How guidelines differ between the regions in `meta.json`, if relevant
 - Recent guideline changes and their implications
 
 **Step 5: Unmet need**
@@ -76,4 +78,4 @@ Follow the schema from `references/waypoint-schemas.md`.
 - For biomarkers: explicitly connect to clinical trial utility
 - For approved therapies: focus on limitations — this is what defines the unmet need
 - Three source families side by side, with subagents as SKILL.md sets out: literature for biology, web search for
-  guidelines, web search site:fda.gov and site:ema.europa.eu for approvals
+  guidelines, web search site:fda.gov, site:ema.europa.eu and any other region's regulator for approvals

@@ -46,7 +46,7 @@ Say which kind this is. It matters for epidemiology, regulatory path and trial d
 | Literature | A PubMed MCP server or connector, if available |
 | Web | Web search and web fetch: regulators' guidance and approval pages (FDA, EMA), treatment guidelines from specialty societies and national bodies, public-health epidemiology pages (CDC, WHO) |
 | Documents | Web fetch reads a remote page or PDF as text; see the research standards for PDFs whose figures carry the data |
-| Parallel research | If a subagent tool is available, use it for Phases 2-4: one subagent per source family in a phase, each given its part of the phase's reference file, the research standards and `meta.json`. Tell each one to return findings rather than write waypoint files, and to return with them every URL it tried and how far it got (read in full, abstract only, excerpt only, failed) and every caveat about a source. Name the tools each one should use: a subagent may not inherit the session's connectors or web tools, and one that lacks them must say so and return, not answer from memory. Running the same searches yourself, in turn, is the fallback for when no subagent tool exists; it covers less ground |
+| Parallel research | If a subagent tool is available, use it for Phases 2-4: one subagent per source family in a phase, each given its part of the phase's reference file, the research standards and `meta.json`. Tell each one to return findings rather than write waypoint files, and to return with them every URL it tried and how far it got (read in full, abstract only, excerpt only, failed) and every caveat about a source. Name the tools each one should use: a subagent may not inherit the session's connectors or web tools, and one that lacks them must say so and return, not answer from memory. Run that one's searches yourself before writing the phase's waypoint. Running the same searches yourself, in turn, is the fallback for when no subagent tool exists; it covers less ground |
 
 If a clinical trials or PubMed connector isn't available, say so and fall back to the public sites, recording what the fallback loses. For a trial record, fetch `https://clinicaltrials.gov/api/v2/studies/<NCT ID>`, which returns the record as JSON; the `https://clinicaltrials.gov/study/<NCT ID>` page returns no trial data to a plain fetch, though it is still the link to cite. To search or count, use the addresses under Registry_Search in the research standards. For literature, use web search and pubmed.ncbi.nlm.nih.gov.
 
@@ -74,18 +74,20 @@ Waypoints are the resumable state; see "Resuming" below.
 
 Read `references/00-research-standards.md`. It governs sourcing, the
 anti-fabrication rules, and how to handle untrusted fetched content for every
-phase. Then create `<workdir>/waypoints/` and `progress.json`, and update `progress.json` after each phase.
+phase. If the `workdir` already contains waypoints, go to "Resuming" below. Otherwise create
+`<workdir>/waypoints/` and `progress.json`, and update `progress.json` after each phase.
 
 ## Workflow
 
 The dossier is built in five phases. Only the main session writes waypoint
 files. The research for Phases 2-4 may run at the same time, but write the
 waypoints in order (2, 3, 4), because biomarkers (Phase 3) inform endpoints
-(Phase 4). Each time a waypoint is written: copy every URL that you or a subagent tried
+(Phase 4). Each time a phase's waypoint is finished: copy every URL that you or a subagent tried
 in that phase into `sources_evaluated.json` with its result, failures included (the log
 is the full list, not a selection); set `current_phase` in
 `progress.json` to the next phase; and give a ≤200-word summary of what you
-found and what's uncertain. Then go straight on.
+found and what's uncertain. Then go straight on. If `additional_context` in `meta.json` names
+areas to focus on, research and report those in more depth than the rest.
 
 Apart from asking before a download (see the research standards), the one
 stop is after Phase 1. When `meta.json` is written, show the resolved
@@ -98,7 +100,8 @@ aliases and codes again for the new population, repeat the registry scan and upd
 said to run without stopping, or already named both the parent indication and
 what is in and out of scope, or if the session cannot receive a reply (a
 scheduled or headless run). In those cases state the interpretation you are
-proceeding on and continue.
+proceeding on and continue. Once the identity is settled in one of these ways, set
+`identity_settled` to true in `progress.json`.
 
 ### Phase 1 — Meta initialization
 
@@ -117,14 +120,14 @@ natural history. Search the literature and the web side by side. Write `waypoint
 
 Read `references/03-biology-soc-research.md`. Establish pathophysiology,
 biomarkers, approved therapies, treatment guidelines, and unmet need. Three source families side by side:
-literature for biology, web for guidelines, FDA pages for
+literature for biology, web for guidelines, regulators' pages for
 approvals. Write `waypoints/biology_soc.json`.
 
 ### Phase 4 — Regulatory & trials research
 
-Read `references/04-regulatory-trials-research.md`. Establish FDA/EMA
-accepted endpoints, regulatory precedents, typical trial design parameters,
-landmark trials, and notable failures. Three source families side by side: FDA pages for
+Read `references/04-regulatory-trials-research.md`. Establish the endpoints
+regulators accept, regulatory precedents, typical trial design parameters,
+landmark trials, and notable failures. Three source families side by side: regulators' pages for
 guidance and approvals, the registry for trial patterns, literature for trial-history
 reviews. Write `waypoints/regulatory_trials.json`.
 
@@ -143,8 +146,20 @@ in section 6 rather than filling it.
 
 ## Resuming
 
-If invoked with a `workdir` that already contains waypoints: list which phases
-are complete (waypoint file exists and is non-empty), show the meta summary,
-and ask the user which phase to run next. If the session cannot receive a reply,
-resume from the first incomplete phase and say so. Never overwrite an existing waypoint
-without confirmation.
+If the `workdir` already contains waypoints, read `progress.json` and keep it; never start a
+fresh one. A phase is complete if its waypoint file exists and is whole (it parses as JSON), with
+two exceptions: Phase 1 also needs `identity_settled` to be true, and Phase 5 needs `complete` to
+be true. If `progress.json` is missing, unreadable or lacks these flags, fill it in from the files: the identity
+counts as settled if `epidemiology.json` exists, and the report as unfinished.
+
+List which phases are complete, show the meta summary, and ask the user which phase to run
+next. If the session cannot receive a reply, resume from the first incomplete phase and say so.
+Never overwrite a whole waypoint without confirmation; filling a missing value in Phase 5, with
+its source, is not overwriting. Add any new instruction to `additional_context` in `meta.json`.
+
+- If only the identity is unsettled, don't repeat Phase 1: show it and ask, as after Phase 1. If no
+  reply can come, state the interpretation, set `identity_settled` and go on to Phase 2.
+- If the report exists but `complete` is false, do Step 1 of the synthesis reference (load the
+  waypoints) and read the style guide, finish the report if it is cut off, then go on from Step 3.
+- If a completed phase is run again, set `complete` to false, rename the old report so that it is
+  written again from Step 2, and tell the user which later waypoints relied on what changed.

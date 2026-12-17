@@ -1,6 +1,6 @@
 # Phase 2 — Epidemiology research
 
-**When:** `waypoints/meta.json` exists, `waypoints/epidemiology.json` doesn't.
+**When:** `waypoints/meta.json` exists and the identity is settled, `waypoints/epidemiology.json` doesn't.
 
 ## Objective
 

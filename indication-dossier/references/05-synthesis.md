@@ -47,12 +47,13 @@ Note if criteria are evolving or non-standard.]
 
 ### 2.2 Biomarkers
 [Diagnostic, prognostic, pharmacodynamic, each with its regulatory standing and its use in
-trials. Or: the clinical measures used instead, and that no biomarker is in use.]
+trials. Or: the clinical measures used instead, and "No biomarker in use was found in [what was
+searched] as of [date of the newest source checked]."]
 
 ## 3. Standard of Care
 
 ### 3.1 Approved Therapies
-[Approved drugs, biologics and devices by region (US and EU; others where found) with mechanism,
+[Approved drugs, biologics and devices by region (each one in `meta.json`; others where found) with mechanism,
 date this indication was approved, pathway (full, accelerated or conditional) and current
 status, and limitations. Procedures and non-drug therapies that are part of usual care belong
 here too.
@@ -69,8 +70,9 @@ Underserved populations.]
 ## 4. Clinical Endpoints & Regulatory Path
 
 ### 4.1 Accepted Endpoints
-[FDA/EMA accepted primary endpoints. Surrogate vs. clinical.
-Or: "No FDA or EMA guidance specific to this indication was found."]
+[Primary endpoints accepted by the regulator of each region covered. Surrogate vs. clinical.
+Or: "No guidance specific to this indication was found from [regulators checked] as of
+[date of the newest source checked]."]
 
 ### 4.2 Regulatory Precedents
 [Key approvals, guidance documents, advisory committee discussions.]
@@ -102,12 +104,12 @@ is this dossier's own, say so; where none is known, say that.]
 
 ## 6. Limits of This Dossier
 [What a reader must know before relying on it, in about 600 words or fewer, not counting the
-"Not read at source" list. Open with the three to five limits that matter most. Then carry
+"Not read in full at source" list. Open with the three to five limits that matter most. Then carry
 over the entries in the waypoints' `gaps` and `anomaly_flags`, and the caveats subagents
 returned, that bear on a figure, date, status or recommendation the report states; merge
 entries that say the same thing. Group them:
 - Not found: what was looked for, where, and not found.
-- Not read at source: one line per source, or family of sources, read only as a search excerpt,
+- Not read in full at source: one line per source, or family of sources, read only as a search excerpt,
   an abstract, a secondary summary, or a copy hosted by someone other than the publisher or
   agency, with what was taken from it and the sections it feeds. Put first those behind an
   approval status, a guideline recommendation, a landmark result or a figure in the Summary.
@@ -115,7 +117,8 @@ entries that say the same thing. Group them:
   was used and why. A rounding difference, or a few days between an agency's date and a
   company's, stays in the waypoints.
 - Currency: the date of the newest source checked for approvals, by region, and for trial
-  results; plus any statement whose newest source is more than a year old.
+  results; plus any statement whose newest source is more than a year old or shows no date. Use
+  `source_date`, not the date a source was accessed.
 - Not followed up: therapies, trials or documents that came up but were not researched, or were
   looked at and left out as marginal for this reader, by
   class with a count and one or two examples; the full list stays in the waypoints.
@@ -133,7 +136,8 @@ on how the list was made (query and date) and whether it is a count or a sample.
 [Numbered list of every source used, grouped under bold subheadings by
 source type. Numbering is continuous across groups. Title is the hyperlink;
 accessed date closes the entry. Add "(excerpt only)" to a source that was cited from a
-search excerpt and not opened, and "(copy at [host])" to one read somewhere other than
+search excerpt and not opened, "(abstract only)" to a paper read only as its abstract, and
+"(copy at [host])" to one read somewhere other than
 the publisher's or agency's site.]
 ```
 
@@ -145,9 +149,11 @@ the publisher's or agency's site.]
 - Read `waypoints/biology_soc.json`
 - Read `waypoints/regulatory_trials.json`
 - Read `waypoints/sources_evaluated.json`
-- If writing reveals a missing value for a field already in a waypoint, one
-  targeted fetch to fill it is fine; record the new source in
-  `sources_evaluated.json`. Do not open new research threads.
+- If writing reveals a missing value for a field already in a waypoint, one targeted look-up (a
+  search and the page it finds) to fill it is fine. Fill the field and add a full source entry
+  with its `quote` to that subsection's `sources` (in `meta.json`, to its one `sources` list).
+  Correct the `coverage` and any `gaps` or `anomaly_flags` entry that said it was missing, and
+  record the source in `sources_evaluated.json`. Do not open new research threads.
 
 **Step 2: Write `waypoints/indication_dossier_report.md`**
 
@@ -218,7 +224,8 @@ The dossier is finished only when every quantitative claim, date and trial
 result in the report is cited as `references/06-writing-style.md` requires
 and matches the `quote` recorded in the waypoints for the source it links to
 (a registry count must instead equal a value in `raw_counts`, or follow from them by the
-subtraction in Registry_Search),
+subtraction in Registry_Search; a value whose `read` is `figure` must be described as read from
+a plot),
 and every therapy, trial, approval, guidance document and guideline named in a
 waypoint either appears in the report or falls under an entry in "Not followed up" in
 section 6. Check all three before marking it complete. Correct or remove any
@@ -228,6 +235,7 @@ Write `waypoints/progress.json`:
 ```json
 {
   "complete": true,
+  "identity_settled": true,
   "output_file": "indication_dossier_report.md",
   "current_phase": "synthesis"
 }
@@ -242,7 +250,7 @@ Write `waypoints/progress.json`:
 - Select. The waypoints hold what was found; the report holds what this reader would use to size
   the population, choose an endpoint or design a trial. That a connector returned something is
   not a reason to report it, and a topic outside the template comes in only if the request asks
-- A section is as long as the evidence for it. Where a field has no biomarkers, no approved
-  therapy, no guidance or few trials, say so in a sentence or two and move on: a short section
+- A section is as long as the evidence for it. Where no biomarker, approved therapy or
+  guidance was found, or few trials, say so in a sentence or two and move on: a short section
   is correct, not a gap to fill with background
 - Be explicit about gaps and data quality limitations

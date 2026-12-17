@@ -46,7 +46,7 @@ Say which kind this is. It matters for epidemiology, regulatory path and trial d
 | Literature | A PubMed MCP server or connector, if available |
 | Web | Web search and web fetch: regulators' guidance and approval pages (FDA, EMA), treatment guidelines from specialty societies and national bodies, public-health epidemiology pages (CDC, WHO) |
 | Documents | Web fetch reads a remote page or PDF as text; see the research standards for PDFs whose figures carry the data |
-| Parallel research | If a subagent tool is available, use it for Phases 2-4: one subagent per source family in a phase, each given its part of the phase's reference file, the research standards and `meta.json`. Tell each one to return findings rather than write waypoint files, and to return with them every URL it tried and how far it got (read in full, abstract only, excerpt only, failed) and every caveat about a source. Name the tools each one should use: a subagent may not inherit the session's connectors or web tools, and one that lacks them must say so and return, not answer from memory. Run that one's searches yourself before writing the phase's waypoint. Running the same searches yourself, in turn, is the fallback for when no subagent tool exists; it covers less ground |
+| Parallel research | If a subagent tool is available, use it for Phases 2-4: one subagent per source family in a phase, each given its part of the phase's reference file, the research standards and `meta.json`. Tell each one to return findings rather than write waypoint files, and to return with them every URL it tried and how far it got (read in full, abstract only, excerpt only, failed) and every caveat about a source. Name the tools each one should use: a subagent may not inherit the session's connectors or web tools, and one that lacks them must say so and return, not answer from memory. If one returns saying so, run its searches yourself before writing the phase's waypoint. Otherwise, running the searches yourself is only for when no subagent tool exists. Don't choose it to save time or tokens: a session working alone opens far fewer sources and reports guidelines and results that exist as not found |
 
 If a clinical trials or PubMed connector isn't available, say so and fall back to the public sites, recording what the fallback loses. For a trial record, fetch `https://clinicaltrials.gov/api/v2/studies/<NCT ID>`, which returns the record as JSON; the `https://clinicaltrials.gov/study/<NCT ID>` page returns no trial data to a plain fetch, though it is still the link to cite. To search or count, use the addresses under Registry_Search in the research standards. For literature, use web search and pubmed.ncbi.nlm.nih.gov.
 
@@ -80,7 +80,8 @@ phase. If the `workdir` already contains waypoints, go to "Resuming" below. Othe
 ## Workflow
 
 The dossier is built in five phases. Only the main session writes waypoint
-files. The research for Phases 2-4 may run at the same time, but write the
+files. Give the research for Phases 2-4 to subagents whenever the tool exists (see Parallel
+research above). It may run at the same time, but write the
 waypoints in order (2, 3, 4), because biomarkers (Phase 3) inform endpoints
 (Phase 4). Each time a phase's waypoint is finished: copy every URL that you or a subagent tried
 in that phase into `sources_evaluated.json` with its result, failures included (the log

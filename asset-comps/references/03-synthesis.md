@@ -18,9 +18,9 @@ and written to be read through.
 Write the map as paragraphs under headings, with tables for figures that are read side by side. A paragraph
 can say why one fact matters for the next. A stack of bullets can't.
 
-- Paragraphs carry the analysis: the bottom line, the standard of care, each Level 1 or 2 competitor, and
-  competitive dynamics. These sections hold no lists. Where several points belong together, write them as
-  sentences and say how they connect.
+- Paragraphs carry the analysis: the bottom line, the standard of care, each Level 1 or 2 competitor
+  (apart from minor standard-of-care drugs), and competitive dynamics. These sections hold no lists. Where
+  several points belong together, write them as sentences and say how they connect.
 - Tables carry comparisons across drugs: stage, efficacy, safety, dosing, timing.
 - Cite in tables as in prose: each figure in a cell carries its own source link.
 - Bullets appear in three places only: the "Other programs" lists, Gaps and Sources. Keep each one to one
@@ -54,18 +54,20 @@ findings.json does.]
 [One or two paragraphs: what does current SOC achieve? What % reach treatment goals? Key unmet needs?]
 
 ## [Category 1 - e.g., "First-Line Therapies" or "EGFR-mutant"]
-[One or two sentences on what this category means for the subject asset. With three or more Level 2 drugs,
-then a table of those: drug, class and company; stage; key figure, with trial and population; what sets it
-apart. Source links in the cells.]
+[One or two sentences on what this category means for the subject asset. With three or more Level 2 drugs
+that get a paragraph, then a table of those: drug, class and company; stage; key figure, with trial and
+population; what sets it apart. Source links in the cells.]
 
 ### [Drug Name] (Generic), [Drug Class], [Company]
-[Levels 1 and 2, one paragraph each: Mechanism sentence. Key efficacy with numbers. Key safety concerns.
-Major limitations. Last, how it compares with the subject asset. Source links inline.]
+[Levels 1 and 2, one paragraph each, apart from minor standard-of-care drugs: Mechanism sentence. Key
+efficacy and safety, following "Where the figures go" below. Major limitations. Last, how it compares with
+the subject asset. Source links inline.]
 
 ### Other [Category 1] programs
-- [Marketed drugs at Levels 3 and 4, one bullet each, one or two sentences: Drug Name (Company), mechanism,
-  and the one point that matters. Source links inline. Level 3 and 4 programs still in development go in
-  the Pipeline table instead.]
+- [Minor standard-of-care drugs, as defined below, and any marketed drug at Level 3 or 4. One bullet each, one
+  or two sentences: Drug Name (Company), mechanism, and the one point that matters. Source links inline.
+  Level 3 and 4 programs still in development go in the Pipeline table instead. Leave this heading out if
+  there are none.]
 
 ## [Category 2]
 [Same shape]
@@ -91,11 +93,12 @@ the cells.]
 **Emerging threats**: Novel modalities or approaches
 
 ## Gaps
-[What couldn't be found or verified, and the anomaly flags that affect the reader: facts, sources and
+[What couldn't be found, verified or searched, and the anomaly flags that affect the reader: facts, sources and
 competitors. Notes about the run itself (which tools or connectors were available, whether it was
 unattended, what was or wasn't downloaded) go in `iteration_notes` in progress.json. Mention one here
-only where it limits a stated fact, in a clause beside that fact. One flat list, with like gaps grouped into
-one bullet.]
+only in two cases. Where it limits a stated fact, add a clause beside that fact. Where it limits how
+completely competitors were searched, say which registries, regions or kinds of source weren't covered and
+what the list may therefore miss. One flat list, with like gaps grouped into one bullet.]
 
 ## Sources
 [Numbered sources: reference-list citations and licensed records only. Don't repeat sources already linked
@@ -125,17 +128,28 @@ Apply `references/04-writing-style.md`.
 
 **Length**: as a guide, keep the map under about 3,500 words, not counting Sources. Don't drop a competitor
 or a cited figure to get there. Save words by not repeating in a paragraph what a table already shows, by
-keeping Level 3 and 4 programs to their one bullet or row, and by leaving out background the reader already knows.
+keeping Level 3 and 4 programs and minor standard-of-care drugs to their one bullet or row, and by leaving out
+background the reader already knows.
 
 ## Content requirements
 
 **For each marketed competitor at Level 1 or 2** (one paragraph of 3-6 sentences):
 
 1. Mechanism (1 sentence)
-2. Efficacy with SPECIFIC NUMBERS
-3. Safety with INCIDENCE RATES
+2. Efficacy with SPECIFIC NUMBERS (see "Where the figures go")
+3. Safety with INCIDENCE RATES (see "Where the figures go")
 4. Limitations (who can't use it, where it falls short)
 5. Positioning (when physicians use it)
+
+**Where the figures go**: if a drug has a row in the Main rivals table or a category table, don't repeat that
+row's figures in its paragraph. Say what they mean for the subject asset, and add only figures that the row
+leaves out, such as durability, a subgroup or another adverse event rate. If it has no such row, its
+paragraph carries all the figures.
+
+**Minor standard-of-care drugs** (one bullet of 1-2 sentences under "Other programs", in place of a paragraph
+and a table row): marketed Level 2 drugs that are there only as baseline standard of care, such as older
+generics, and that the subject asset is unlikely to be compared with or to replace. If unsure, write the
+paragraph.
 
 **For each competitor at Level 3 or 4** (marketed: one bullet of 1-2 sentences; in development: one row in
 the Pipeline table; withdrawn or failed: see below):

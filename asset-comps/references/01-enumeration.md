@@ -127,7 +127,9 @@ target or stage, and follow the rule under Level 4:
 - Phase III programs, and programs under regulatory review, in the indication
 - Drugs approved in the indication and in current use that a patient could get
   instead of the subject asset, whatever their mechanism. Count approved
-  biosimilars and generics with their originator, not separately
+  biosimilars and generics with their originator, not separately. Older
+  generics that patients usually try first are the exception: see Baseline SOC
+  under Level 2.
 - Same target or mechanism class programs ahead of the subject asset
 
 **Level 2** (important context — moderate research):

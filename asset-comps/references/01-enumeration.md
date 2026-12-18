@@ -128,8 +128,9 @@ target or stage, and follow the rule under Level 4:
 - Drugs approved in the indication and in current use that a patient could get
   instead of the subject asset, whatever their mechanism. Count approved
   biosimilars and generics with their originator, not separately. Older
-  generics that patients usually try first are the exception: see Baseline SOC
-  under Level 2.
+  generics that patients usually try first are the exception, unless they
+  share the subject asset's target or mechanism: see Baseline SOC under
+  Level 2.
 - Same target or mechanism class programs ahead of the subject asset
 
 **Level 2** (important context — moderate research):
@@ -140,8 +141,10 @@ target or stage, and follow the rule under Level 4:
   used after, such as methotrexate in rheumatoid arthritis, and approved drugs
   now little used. Older generics that patients usually try before newer drugs,
   such as modafinil in narcolepsy or allopurinol in gout, stay here even if
-  they are also an alternative. Any other drug in current use that is also an
-  alternative to the subject asset is Level 1.
+  they are also an alternative, unless they share the subject asset's target
+  or mechanism. Then they are Level 1 as target-specific SOC, such as
+  allopurinol for a new xanthine oxidase inhibitor. Any other drug in current
+  use that is also an alternative to the subject asset is Level 1.
 
 **Level 3** (awareness — brief coverage):
 

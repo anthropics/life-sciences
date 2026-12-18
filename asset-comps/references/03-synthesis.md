@@ -42,7 +42,11 @@ This is a reading of the evidence. It isn't a recommendation to invest, license 
 
 ## Main rivals against [Asset Name]
 [One table. A row for the subject asset, from `subject_asset` in findings.json, then one for each Level 1
-competitor. Columns: stage in the indication (with region) and next milestone; efficacy on the endpoint
+competitor: approved drugs first, then the rest by stage, latest first. Two groups of Level 1 programs get
+one row each instead, placed by the latest stage in the group: same-target programs that haven't reached
+Phase 2, and programs under review or in trials in one country only and approved nowhere for the
+indication. A group's row names every program in it with its company and stage; their cited figures go in
+the Pipeline table. Columns: stage in the indication (with region) and next milestone; efficacy on the endpoint
 that matters, with trial and population; safety; dosing and route; timing against the subject asset:
 ahead of, level with or behind it in development, on stage and stated milestones. Take the last column
 from `timeline` in findings.json. It places drugs by development timing only, never by efficacy or
@@ -58,9 +62,10 @@ that get a paragraph, then a table of those: drug, class and company; stage; key
 population; what sets it apart. Source links in the cells.]
 
 ### [Drug Name] (Generic), [Drug Class], [Company]
-[Levels 1 and 2, one paragraph each, apart from minor standard-of-care drugs: Mechanism sentence. Key
-efficacy and safety, following "Where the figures go" below. Major limitations. Last, how it compares with
-the subject asset. Source links inline.]
+[Levels 1 and 2, one paragraph each, apart from minor standard-of-care drugs and the two groups that share a
+row in the Main rivals table, which get one paragraph per group naming every program with its company and
+stage: Mechanism sentence. Key efficacy and safety, following "Where the figures go" below. Major
+limitations. Last, how it compares with the subject asset. Source links inline.]
 
 ### Other [Category 1] programs
 - [Minor standard-of-care drugs, as defined below, and any marketed drug at Level 3 or 4. One bullet each, one
@@ -76,7 +81,8 @@ the subject asset. Source links inline.]
 
 ## Pipeline
 [One table, latest stage first. Columns: drug and company; mechanism; stage; key data; timeline. A program
-described above gets a row with its name and stage only. Source links in the cells.]
+described above gets a row with its name and stage only, unless it is in a group row of the Main rivals
+table: then its row carries its cited figures. Source links in the cells.]
 
 ## Withdrawn/Failed
 [One table. Columns: drug and company; what happened and why; lesson for the subject asset. Source links in
@@ -143,7 +149,8 @@ background the reader already knows.
 **Where the figures go**: if a drug has a row in the Main rivals table or a category table, don't repeat that
 row's figures in its paragraph. Say what they mean for the subject asset, and add only figures that the row
 leaves out, such as durability, a subgroup or another adverse event rate. If it has no such row, its
-paragraph carries all the figures.
+paragraph carries all the figures. A program in a group row of the Main rivals table is the exception: its
+figures go in its Pipeline table row, not in the group's paragraph.
 
 **Minor standard-of-care drugs** (one bullet of 1-2 sentences under "Other programs", in place of a paragraph
 and a table row): marketed Level 2 drugs that are there only as baseline standard of care, such as older
@@ -155,8 +162,9 @@ the Pipeline table; withdrawn or failed: see below):
 
 - Mechanism, stage, and the one point that matters
 
-**For pipeline at Level 1 or 2** (one paragraph: 2-3 sentences late-stage, 1-2 early-stage; every
-pipeline program also gets a row in the Pipeline table):
+**For pipeline at Level 1 or 2** (one paragraph: 2-3 sentences late-stage, 1-2 early-stage, or its group's
+paragraph if it is in a group row of the Main rivals table; every pipeline program also gets a row in the
+Pipeline table):
 
 - Mechanism, stage, key data, differentiation, timeline
 

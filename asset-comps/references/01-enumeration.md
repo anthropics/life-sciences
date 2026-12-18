@@ -136,8 +136,10 @@ target or stage, and follow the rule under Level 4:
 - Adjacent mechanism programs (Phase II+)
 - Baseline SOC therapies: treatments the subject asset would be added to or
   used after, such as methotrexate in rheumatoid arthritis, and approved drugs
-  now little used. A drug in current use that is also an alternative to the
-  subject asset is Level 1
+  now little used. Older generics that patients usually try before newer drugs,
+  such as modafinil in narcolepsy or allopurinol in gout, stay here even if
+  they are also an alternative. Any other drug in current use that is also an
+  alternative to the subject asset is Level 1.
 
 **Level 3** (awareness — brief coverage):
 

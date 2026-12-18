@@ -32,7 +32,7 @@ can say why one fact matters for the next. A stack of bullets can't.
 ```markdown
 # [Asset Name] ([Company]): [Stage] [Mechanism] for [Indication]
 
-**As of**: [run date]. A research aid built from the cited sources. It isn't investment, medical or regulatory advice.
+**As of**: [`researched_on` from findings.json]. A research aid built from the cited sources. It isn't investment, medical or regulatory advice. [If the indication was assumed and not given, say so here.]
 
 ## Bottom line
 [One or two short paragraphs, about 150 words in all, each statement resting on evidence given further down:
@@ -207,15 +207,17 @@ refer to it by name, with only the point that section adds.
 1. Read `waypoints/enumeration.json` and `waypoints/findings.json`
 2. Determine organizational framework based on indication
 3. Write `<workdir>/waypoints/competitive_map.md`
-4. Search the written file for lines that start with `-`, `*` or a number and a dot. Rewrite every one
+4. Search the written file for lines that start with a list marker: `-`, `*` or a number and a dot, each
+   followed by a space. Lines that start with `**`, such as "As of", aren't bullets. Rewrite every bullet
    outside "Other programs", Gaps and Sources as sentences or a table row, then search again until none
    are left. Don't skip this step: first drafts usually have some
-5. Update `waypoints/progress.json`:
+5. Update `waypoints/progress.json`, keeping the notes already in `iteration_notes`:
    ```json
    {
      "complete": true,
      "output_file": "competitive_map.md",
-     "current_phase": "synthesis"
+     "current_phase": "synthesis",
+     "iteration_notes": "[the notes so far, with this phase's added]"
    }
    ```
 6. Send the report path and a one-paragraph headline to the user. If the user

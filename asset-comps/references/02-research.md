@@ -19,7 +19,8 @@ exhaustive coverage, Level 4 gets minimal.
 - Safety with INCIDENCE RATES
 - Dosing and route (dose, frequency, route of administration), as approved
   or as used in the latest trial
-- Stage in the indication and region, and the next stated milestone
+- Stage in the indication and region, and the next stated milestone, each
+  with its source
 
 For each competitor, gather (depth varies by threat level):
 
@@ -114,9 +115,12 @@ When spawning subagents:
    `waypoints/findings.json` (schema in `waypoint-schemas.md`)
    and carry every quote, source and anomaly across. Handle any PDFs that
    subagents listed, following Download_Safety
-3. Check coverage — if gaps in Level 1–2, run targeted searches
+3. Check coverage — if Level 1 or 2 is short of its coverage target and the
+   budget allows, run targeted searches
 4. **Checkpoint with user** before proceeding to Phase 3
 5. Once the user continues, update `waypoints/progress.json`:
-   `current_phase="synthesis"`. If gaps remain and the budget allows more
-   research, stay in `"research"`; once the budget is reached, move to
-   `"synthesis"` with the gaps recorded
+   `current_phase="synthesis"`, with any gaps recorded. The user's answer
+   decides, even if gaps remain. On an unattended run, stay in `"research"`
+   only while Level 1 is under 100% or Level 2 under 90% and the budget allows.
+   On any run, once the budget is reached, show the summary and move to
+   `"synthesis"` without waiting, with the gaps recorded

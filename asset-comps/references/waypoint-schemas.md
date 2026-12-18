@@ -12,9 +12,11 @@ Loop control (REQUIRED — write after every phase / revision).
   "complete": false,
   "output_file": null,
   "current_phase": "enumeration",
-  "iteration_notes": "What was accomplished this iteration"
+  "iteration_notes": "[running log of what each phase did and the choices made]"
 }
 ```
+
+Add to `iteration_notes` at each write. Never drop or replace what's there.
 
 When complete:
 
@@ -23,7 +25,7 @@ When complete:
   "complete": true,
   "output_file": "competitive_map.md",
   "current_phase": "synthesis",
-  "iteration_notes": "What was accomplished this iteration"
+  "iteration_notes": "[the notes so far, with this phase's added]"
 }
 ```
 
@@ -36,7 +38,7 @@ All competitors found.
   "subject_asset": {
     "name": "<asset>",
     "company": "[company]",
-    "indication": "[discovered or provided]",
+    "indication": "[the indication; add (assumed) only if the run chose it]",
     "target": "[primary target]",
     "mechanism": "[mechanism class]",
     "stage": "[development stage in the indication, with region]",
@@ -75,6 +77,7 @@ Accumulated research findings (written/updated in research phase).
 
 ```json
 {
+  "researched_on": "[YYYY-MM-DD, or the first and last day if enumeration and research took several]",
   "subject_asset": {
     "name": "<asset>",
     "stage": "[stage in the indication, with region]",
@@ -88,7 +91,15 @@ Accumulated research findings (written/updated in research phase).
       "source_url": "[URL]",
       "source_type": "[type]",
       "quote": "[verbatim]"
-    }
+    },
+    "other_sources": [
+      {
+        "supports": "[field the source backs: stage, next_milestone...]",
+        "source_url": "[URL]",
+        "source_type": "[type]",
+        "quote": "[verbatim]"
+      }
+    ]
   },
   "landscape": [
     {

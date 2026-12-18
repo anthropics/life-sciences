@@ -54,7 +54,7 @@ arithmetic…"), outside the link and not straight after it.
   - Bad: `https://www.company.example` (requires navigation)
 
 - Patents: Use Google Patents for accessibility
-  - Good: `https://patents.google.com/patent/US########X#`
+  - Good: `https://patents.google.com/patent/<publication number>`
   - Alternative: USPTO link if needed for official text
 
 ## Citation Discipline: When to Cite

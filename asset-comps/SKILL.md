@@ -27,7 +27,7 @@ Builds a comprehensive competitive map for a therapeutic asset: finds the compet
 ## Inputs
 
 - **`asset`** (required): the subject asset (INN, code name or trade name).
-- **`indication`** (required): the indication the asset is developed for.
+- **`indication`** (required): the indication the asset is developed for. If the request doesn't give one, ask before starting. On an unattended run, take the asset's lead indication from a cited source: the one furthest in development or, if several tie, the one approved or filed first. Say in the map that it was assumed. If none can be found, or no tool can look, use `asset-comps-<asset-slug>/` as the `workdir`, record why in `progress.json` and end the run.
 - **`additional_context`** (optional): focus areas, known competitors to anchor on, or other framing.
 - **`workdir`** (optional): where to write waypoints and the final report. Defaults to `asset-comps-<asset-slug>-<indication-slug>/` in the current working directory.
 
@@ -58,7 +58,7 @@ If there is no web search or web fetch either, and no connector covers what a ph
     └── competitive_map.md    # phase 3: the deliverable
 ```
 
-Schemas for every waypoint file are in `references/waypoint-schemas.md`. Waypoints are the resumable state. If the workdir already has waypoints, read them, summarize what's done, and ask which phase to resume from. On an unattended run, resume from the first incomplete phase and say so.
+Schemas for every waypoint file are in `references/waypoint-schemas.md`. Waypoints are the resumable state. Use the latest workdir for this asset and indication, including any beside it with a date added to the name. If it already has waypoints, read them, summarize what's done, and ask whether to resume, and from which phase, or to start a new run. On an unattended run, resume from the first incomplete phase and say so. If `progress.json` already has `complete: true`, don't hand back the old map: start a new run and say so. A new run goes in a folder beside the old one, with the same base name plus the run date (`-YYYY-MM-DD`, and a number if that name is taken).
 
 ## Before starting
 
@@ -66,7 +66,7 @@ Read `references/00-research-standards.md`. It governs sourcing, the anti-fabric
 
 ## Workflow
 
-**After each phase**, write the waypoint file, show the user a summary of at most 200 words covering what you found and what's uncertain, and ask: **continue / revise this phase / stop**. Do not advance until told. The exception is an unattended run, meaning that the request said to run without stopping or the session cannot receive a reply (a scheduled or headless run). Then don't stop to ask, here or at the checkpoint steps in the reference files: write the same summary, use your own judgment, add each choice to `iteration_notes` in `progress.json`, and carry on through all three phases. The one stop is a subject asset that can't be identified (see `references/01-enumeration.md`).
+**After each phase**, write the waypoint file, show the user a summary of at most 200 words covering what you found and what's uncertain, and ask: **continue / revise this phase / stop**. Do not advance until told. The exception is an unattended run, meaning that the request said to run without stopping or the session cannot receive a reply (a scheduled or headless run). Then don't stop to ask, here or at the checkpoint steps in the reference files: write the same summary, use your own judgment, add each choice to `iteration_notes` in `progress.json`, and carry on through all three phases. Only these end an unattended run early: a subject asset that can't be identified (see `references/01-enumeration.md`) or has no indication that can be found (see Inputs), and missing tools (see "Tools this skill expects"). On any run, once about two thirds of the context window is used, go to Phase 3 without waiting for an answer. Using up Phase 1's share alone doesn't skip its checkpoint.
 
 **Leave room to write.** The map is the deliverable, and a run that ends before it is written has produced nothing. Everything a search or a page read returns stays in the context window, and a landscape of any size can fill it. So treat the window as a budget:
 
@@ -86,7 +86,7 @@ Read `references/01-enumeration.md`. Profile the subject asset, then find all po
 
 Read `references/02-research.md`. Research each competitor, with depth scaled to threat level (Level 1 exhaustive, Level 4 minimal). Consolidate into `waypoints/findings.json` and check coverage.
 
-**Checkpoint**: report coverage by threat level (Level 1 must be 100%, Level 2 at least 90%), remaining gaps and `anomaly_flags`. If Level 1 or 2 gaps remain and the budget allows, run targeted searches and checkpoint again before advancing. Once the budget is reached, advance to Phase 3 with the gaps recorded. Data confirmed as not public, under the rule in `references/00-research-standards.md`, counts as covered.
+**Checkpoint**: report coverage by threat level (Level 1 must be 100%, Level 2 at least 90%), remaining gaps and `anomaly_flags`. If Level 1 or 2 is short of that and the budget allows, run targeted searches before the checkpoint. If the user then says to continue, advance, even with gaps. Once the budget is reached, advance to Phase 3 with the gaps recorded. Data confirmed as not public, under the rule in `references/00-research-standards.md`, counts as covered.
 
 ### Phase 3: Synthesis
 
@@ -96,6 +96,6 @@ Read `references/03-synthesis.md` and `references/04-writing-style.md`. Choose t
 
 - Mark `complete: true` only when `competitive_map.md` is written to disk
 - Write output files first, then update `progress.json`
-- Don't repeat work already done; check the waypoint files first
+- Don't repeat work already done in the same workdir; check its waypoint files first
 - Prefer specific numbers over vague descriptions
 - When in doubt about a competitor, include it (it can be filtered later)

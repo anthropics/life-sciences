@@ -125,13 +125,19 @@ target or stage, and follow the rule under Level 4:
 - Same target programs that are still active, at any stage
 - Target-specific SOC (marketed competitors with same mechanism)
 - Phase III programs, and programs under regulatory review, in the indication
+- Drugs approved in the indication and in current use that a patient could get
+  instead of the subject asset, whatever their mechanism. Count approved
+  biosimilars and generics with their originator, not separately
 - Same target or mechanism class programs ahead of the subject asset
 
 **Level 2** (important context — moderate research):
 
 - Phase II programs
 - Adjacent mechanism programs (Phase II+)
-- Baseline SOC therapies
+- Baseline SOC therapies: treatments the subject asset would be added to or
+  used after, such as methotrexate in rheumatoid arthritis, and approved drugs
+  now little used. A drug in current use that is also an alternative to the
+  subject asset is Level 1
 
 **Level 3** (awareness — brief coverage):
 

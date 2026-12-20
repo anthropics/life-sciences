@@ -159,8 +159,8 @@ figures go in its Pipeline table row, not in the group's paragraph.
 
 **Minor standard-of-care drugs** (one bullet of 1-2 sentences under "Other programs", in place of a paragraph
 and a category table row; the usual first treatment also keeps its row in the Main rivals table): marketed
-Level 2 drugs that are there only as baseline standard of care, such as older generics, and that the subject asset is unlikely to be compared with or to replace. If unsure, write the
-paragraph.
+Level 2 drugs that are there only as baseline standard of care, such as older generics, and that the
+subject asset is unlikely to be compared with or to replace. If unsure, write the paragraph.
 
 **For each competitor at Level 3 or 4** (marketed: one bullet of 1-2 sentences; in development: one row in
 the Pipeline table; withdrawn or failed: see below):

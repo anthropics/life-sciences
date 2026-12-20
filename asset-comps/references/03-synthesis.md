@@ -42,11 +42,16 @@ This is a reading of the evidence. It isn't a recommendation to invest, license 
 
 ## Main rivals against [Asset Name]
 [One table. A row for the subject asset, from `subject_asset` in findings.json, then one for each Level 1
-competitor: approved drugs first, then the rest by stage, latest first. Two groups of Level 1 programs get
-one row each instead, placed by the latest stage in the group: same-target programs that haven't reached
-Phase 2, and programs under review or in trials in one country only and approved nowhere for the
-indication. A group's row names every program in it with its company and stage; their cited figures go in
-the Pipeline table. Columns: stage in the indication (with region) and next milestone; efficacy on the endpoint
+competitor: approved drugs first, then the rest by stage, latest first. If the usual first-line treatment
+is at Level 2, and so not in this table, add one row for it straight after the subject asset's row, labelled
+"Usual first treatment", with figures from findings.json. Use one row even if there are several options,
+and name the others in it. It stays at Level 2, and other Level 2 drugs stay out of the table. Two groups
+of Level 1 programs get one row each instead of their own, placed by the latest stage in the group:
+same-target programs that haven't reached Phase 2, and programs confined to one country outside the US and
+EU, under review or in trials there only, and approved nowhere for the indication. A program under FDA or
+EMA review, or in trials in the US or EU, keeps its own row and paragraph. A group's row names every
+program in it with its company and stage; their cited figures go in the Pipeline table.
+Columns: stage in the indication (with region) and next milestone; efficacy on the endpoint
 that matters, with trial and population; safety; dosing and route; timing against the subject asset:
 ahead of, level with or behind it in development, on stage and stated milestones. Take the last column
 from `timeline` in findings.json. It places drugs by development timing only, never by efficacy or
@@ -153,8 +158,8 @@ paragraph carries all the figures. A program in a group row of the Main rivals t
 figures go in its Pipeline table row, not in the group's paragraph.
 
 **Minor standard-of-care drugs** (one bullet of 1-2 sentences under "Other programs", in place of a paragraph
-and a table row): marketed Level 2 drugs that are there only as baseline standard of care, such as older
-generics, and that the subject asset is unlikely to be compared with or to replace. If unsure, write the
+and a category table row; the usual first treatment also keeps its row in the Main rivals table): marketed
+Level 2 drugs that are there only as baseline standard of care, such as older generics, and that the subject asset is unlikely to be compared with or to replace. If unsure, write the
 paragraph.
 
 **For each competitor at Level 3 or 4** (marketed: one bullet of 1-2 sentences; in development: one row in

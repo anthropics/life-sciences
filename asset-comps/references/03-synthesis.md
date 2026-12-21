@@ -18,9 +18,10 @@ and written to be read through.
 Write the map as paragraphs under headings, with tables for figures that are read side by side. A paragraph
 can say why one fact matters for the next. A stack of bullets can't.
 
-- Paragraphs carry the analysis: the bottom line, the standard of care, each Level 1 or 2 competitor
-  (apart from minor standard-of-care drugs), and competitive dynamics. These sections hold no lists. Where
-  several points belong together, write them as sentences and say how they connect.
+- Paragraphs carry the analysis: the bottom line, the section about the subject asset, the standard of care,
+  each Level 1 or 2 competitor (apart from minor standard-of-care drugs), and competitive dynamics. These
+  sections hold no lists. Where several points belong together, write them as sentences and say how they
+  connect.
 - Tables carry comparisons across drugs: stage, efficacy, safety, dosing, timing.
 - Cite in tables as in prose: each figure in a cell carries its own source link.
 - Bullets appear in three places only: the "Other programs" lists, Gaps and Sources. Keep each one to one
@@ -41,10 +42,15 @@ who reaches the market first, and when; which patients remain open; what would c
 This is a reading of the evidence. It isn't a recommendation to invest, license or prescribe.]
 
 ## About [Asset Name]
-[One or two short paragraphs, about 150 words in all: what the drug is, how it works and why its target matters
-in this disease. If it is built on a platform, name the platform and the sponsor's other drugs on it, in any
-indication, and say what their record means for this one. Leave its trial figures to the table below.
-Source links inline.]
+[One or two short paragraphs, about 150 words in all, from `mechanism` and `platform` under `subject_asset` in
+findings.json: what the drug is, how it works and why its target matters in this disease. If it is built on a
+platform, name it and the two to four drugs on it that say most about this one, each with its company,
+indication and stage. Say what their record means for this one, and that they are a selection if there are more.
+If it isn't platform-based, don't say so: say instead what the record of any earlier drugs with the same target or
+mechanism, as given in findings.json, means for it. If findings.json was written before these fields existed,
+research them first if the budget allows, and add them to it. If either still isn't known, say so in Gaps; don't
+fill it in from memory. For its trial figures, follow "Where the figures go" below; any that belong here come on
+top of the 150 words. Source links inline.]
 
 ## Main rivals against [Asset Name]
 [One table. A row for the subject asset, from `subject_asset` in findings.json, then one for each Level 1
@@ -145,7 +151,8 @@ Apply `references/04-writing-style.md`.
 **Length**: as a guide, keep the map under about 3,500 words, not counting Sources. Don't drop a competitor
 or a cited figure to get there. Save words by not repeating in a paragraph what a table already shows, by
 keeping Level 3 and 4 programs and minor standard-of-care drugs to their one bullet or row, and by leaving out
-background the reader already knows.
+background the reader already knows. In the section about the subject asset, that means general background on
+the disease, not how this drug works or why its target matters.
 
 ## Content requirements
 
@@ -159,9 +166,10 @@ background the reader already knows.
 
 **Where the figures go**: if a drug has a row in the Main rivals table or a category table, don't repeat that
 row's figures in its paragraph. Say what they mean for the subject asset, and add only figures that the row
-leaves out, such as durability, a subgroup or another adverse event rate. If it has no such row, its
-paragraph carries all the figures. A program in a group row of the Main rivals table is the exception: its
-figures go in its Pipeline table row, not in the group's paragraph.
+leaves out, such as durability, a subgroup or another adverse event rate. The same goes for the subject asset,
+in the section about it. If a drug has no such row, its paragraph carries all the figures. A program in a group
+row of the Main rivals table is the exception: its figures go in its Pipeline table row, not in the group's
+paragraph.
 
 **Minor standard-of-care drugs** (one bullet of 1-2 sentences under "Other programs", in place of a paragraph
 and a category table row; the usual first treatment also keeps its row in the Main rivals table): marketed

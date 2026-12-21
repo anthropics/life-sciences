@@ -74,7 +74,7 @@ Read `references/00-research-standards.md`. It governs sourcing, the anti-fabric
 - Within that, keep Phase 1 to about a third of the research. Enumeration needs names, stages and sponsors, which search results usually give without opening the page.
 - The saturation rule and the coverage levels in the reference files are targets. The budget overrides them. List whatever was left unsearched or unresearched in the report's Gaps.
 - With subagents, give each one a bounded list and have it return findings, not raw pages, so that the main context holds only the distilled results.
-- Without subagents or a filesystem, everything shares one window: open a page only for the figures a Level 1 or 2 competitor needs, rely on search results for Levels 3 and 4, and don't read the same source twice.
+- Without subagents or a filesystem, everything shares one window: open a page only for what the subject asset needs and the figures a Level 1 or 2 competitor needs, rely on search results for Levels 3 and 4, and don't read the same source twice.
 
 ### Phase 1: Enumeration
 
@@ -86,7 +86,7 @@ Read `references/01-enumeration.md`. Profile the subject asset, then find all po
 
 Read `references/02-research.md`. Research each competitor, with depth scaled to threat level (Level 1 exhaustive, Level 4 minimal). Consolidate into `waypoints/findings.json` and check coverage.
 
-**Checkpoint**: report coverage by threat level (Level 1 must be 100%, Level 2 at least 90%), remaining gaps and `anomaly_flags`. If Level 1 or 2 is short of that and the budget allows, run targeted searches before the checkpoint. If the user then says to continue, advance, even with gaps. Once the budget is reached, advance to Phase 3 with the gaps recorded. Data confirmed as not public, under the rule in `references/00-research-standards.md`, counts as covered.
+**Checkpoint**: report whether the subject asset is fully researched, coverage by threat level (Level 1 must be 100%, Level 2 at least 90%), remaining gaps and `anomaly_flags`. If the subject asset, Level 1 or Level 2 is short and the budget allows, run targeted searches before the checkpoint. If the user then says to continue, advance, even with gaps. Once the budget is reached, advance to Phase 3 with the gaps recorded. Data confirmed as not public, under the rule in `references/00-research-standards.md`, counts as covered.
 
 ### Phase 3: Synthesis
 

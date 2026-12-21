@@ -80,8 +80,30 @@ Accumulated research findings (written/updated in research phase).
   "researched_on": "[YYYY-MM-DD, or the first and last day if enumeration and research took several]",
   "subject_asset": {
     "name": "<asset>",
+    "mechanism": "[what it is, how it works and the target's role in the disease]",
+    "platform": {
+      "name": "[platform and its owner, or Not platform-based, or Not publicly available]",
+      "other_drugs": [
+        {
+          "name": "[drug name]",
+          "company": "[company]",
+          "indication": "[indication]",
+          "stage": "[stage, with region]",
+          "outcome": "[approved, endpoint met or missed, why it stopped, any safety signal the platform may share; any result with its trial, population and comparator]",
+          "sources": [
+            {
+              "supports": "[use of the platform, indication, stage, outcome...]",
+              "source_url": "[URL]",
+              "source_type": "[type]",
+              "quote": "[verbatim]"
+            }
+          ]
+        }
+      ],
+      "more_drugs": "[whether the platform has drugs not listed here, and how many if a source says]"
+    },
     "stage": "[stage in the indication, with region]",
-    "next_milestone": "[company-stated milestone, or Not publicly available]",
+    "next_milestone": "[company-stated milestone, None if the program has stopped, or Not publicly available]",
     "efficacy": ["[entries in the same shape as a competitor's efficacy]"],
     "safety": "[an object in the same shape as a competitor's safety]",
     "dosing_route": {
@@ -94,7 +116,7 @@ Accumulated research findings (written/updated in research phase).
     },
     "other_sources": [
       {
-        "supports": "[field the source backs: stage, next_milestone...]",
+        "supports": "[field the source backs: mechanism, platform name, more_drugs, stage, next_milestone...]",
         "source_url": "[URL]",
         "source_type": "[type]",
         "quote": "[verbatim]"
@@ -163,11 +185,12 @@ Accumulated research findings (written/updated in research phase).
     }
   ],
   "coverage": {
+    "subject_asset_complete": false,
     "level_1_researched": 5,
     "level_1_total": 5,
     "level_2_researched": 8,
     "level_2_total": 10,
-    "gaps": ["drug X - missing efficacy data"]
+    "gaps": ["drug X - missing efficacy data", "subject asset - platform not researched"]
   },
   "anomaly_flags": ["what failed or couldn't be found, and why it matters"]
 }

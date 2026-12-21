@@ -12,8 +12,14 @@ exhaustive coverage, Level 4 gets minimal.
 
 ## Target information
 
-**Subject asset** (at Level 1 depth, for its row in the main table):
+**Subject asset** (at Level 1 depth, for its own section and its row in the main table):
 
+- What it is and how it works: modality, molecular design, delivery, and the
+  target's role in the disease
+- The technology platform it is built on, if any, and the sponsor's other drugs
+  on that platform in any indication, with their stage. They aren't competitors
+  unless they are in this indication, but their record is evidence for or
+  against the subject asset
 - Efficacy with SPECIFIC NUMBERS for each reported trial, with the
   population, line of therapy and comparator
 - Safety with INCIDENCE RATES
@@ -60,8 +66,8 @@ For each competitor, gather (depth varies by threat level):
 
 ## Stopping condition
 
-- Subject asset: efficacy, safety and dosing and route researched, or those
-  data confirmed not public
+- Subject asset: mechanism, platform, efficacy, safety and dosing and route
+  researched, or those data confirmed not public
 - Level 1 competitors: 100% researched with efficacy/safety data, or those
   data confirmed not public
 - Level 2 competitors: ≥90% researched

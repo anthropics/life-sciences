@@ -80,6 +80,8 @@ Accumulated research findings (written/updated in research phase).
   "researched_on": "[YYYY-MM-DD, or the first and last day if enumeration and research took several]",
   "subject_asset": {
     "name": "<asset>",
+    "mechanism": "[what it is, how it works and the target's role in the disease]",
+    "platform": "[platform and the sponsor's other drugs on it, with indication and stage, or None]",
     "stage": "[stage in the indication, with region]",
     "next_milestone": "[company-stated milestone, or Not publicly available]",
     "efficacy": ["[entries in the same shape as a competitor's efficacy]"],

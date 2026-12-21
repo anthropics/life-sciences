@@ -40,6 +40,12 @@ where the subject asset sits in the landscape; the two or three most direct thre
 who reaches the market first, and when; which patients remain open; what would change this picture.
 This is a reading of the evidence. It isn't a recommendation to invest, license or prescribe.]
 
+## About [Asset Name]
+[One or two short paragraphs, about 150 words in all: what the drug is, how it works and why its target matters
+in this disease. If it is built on a platform, name the platform and the sponsor's other drugs on it, in any
+indication, and say what their record means for this one. Leave its trial figures to the table below.
+Source links inline.]
+
 ## Main rivals against [Asset Name]
 [One table. A row for the subject asset, from `subject_asset` in findings.json, then one for each Level 1
 competitor: approved drugs first, then the rest by stage, latest first. If the usual first-line treatment
@@ -194,6 +200,7 @@ refer to it by name, with only the point that section adds.
 **Required sections**:
 
 - Bottom line
+- About the subject asset
 - Main rivals against the subject asset, as one table
 - SOC baseline context (what current treatment achieves)
 - Adjacent targets (REQUIRED — different targets, same clinical outcome)
